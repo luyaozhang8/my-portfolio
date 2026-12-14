@@ -9,12 +9,12 @@ const PROFILE = {
   name: "Luyao Zhang",
   email: "luyao121401@gmail.com",
   github: "luyaozhang8",
-  linkedin: "linkdin.com/in/luyao-zhang-a469053b6",       // e.g. "https://www.linkedin.com/in/your-name"
+  linkedin: "https://linkedin.com/in/luyao-zhang-a469053b6",       // e.g. "https://www.linkedin.com/in/your-name"
   phone: ""+43 67761823245",          // e.g. "+43 660 1234567" (a European number, or leave empty)
   location: "Based in Salzburg, Austria",       // e.g. "Based in Vienna, Austria"
   workStatus: "Seeking internship",     // e.g. "EU work permit" / "Open to relocation"
   languages: "English (C1), Chinese (native)",      // e.g. "English (C1) · German (B1) · Chinese (native)"
-  cvUrl: "public/Luyao_Zhang_CV.pdf",          // put your CV PDF in /public (e.g. public/Luyao_Zhang_CV.pdf) and set "/Luyao_Zhang_CV.pdf"
+  cvUrl: "/Luyao_Zhang_CV.pdf",          // put your CV PDF in /public (e.g. public/Luyao_Zhang_CV.pdf) and set "/Luyao_Zhang_CV.pdf"
 };
 
 const GH_ASSETS = `https://raw.githubusercontent.com/${PROFILE.github}/image-store/main`;
@@ -295,7 +295,7 @@ const App = () => {
 
       {/* Footer */}
       <section id="contact" className="py-40 bg-zinc-900 text-white px-8 relative overflow-hidden z-10 text-center">
-        <span className="text-xs font-bold tracking-[0.5em] text-emerald-400 mb-12 block uppercase">Open to WebGIS &amp; Frontend Roles in Europe</span>
+        <span className="text-xs font-bold tracking-[0.5em] text-emerald-400 mb-12 block uppercase">Open to WebGIS &amp; Frontend Interships in Europe</span>
         <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-12 uppercase text-zinc-300">UNVEILING COMPLEXITY.<br/> EMPOWERING RESCUE.</h2>
         <p className="text-zinc-400 text-xl font-light mb-16 max-w-3xl mx-auto">I build high-interactivity visualizations of complex spatiotemporal data for emergency services and Earth-observation teams. Let&rsquo;s talk.</p>
         {PROFILE.cvUrl && (
