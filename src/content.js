@@ -1,0 +1,137 @@
+// =====================================================================
+// CONTENT — all the text on your portfolio lives in this file.
+// Edit text here; you never need to touch App.jsx for content changes.
+//
+// Rules so the site keeps building:
+//   • every text value is wrapped in "double quotes"
+//   • every line inside { } or [ ] ends with a comma
+//   • a field left as "" is simply hidden on the page
+// =====================================================================
+
+export const PROFILE = {
+  name: "Luyao Zhang",
+  title: "WebGIS Frontend Developer",
+  email: "luyao121401@gmail.com",
+  github: "luyaozhang8",
+  linkedin: "https://www.linkedin.com/in/luyao-zhang-a469053b6",
+  phone: "+43 677 618 23245",
+  location: "Based in Salzburg, Austria",
+  workStatus: "Seeking internship",
+  languages: "English (C1), Chinese (native)",
+  cvUrl: "/Luyao_Zhang_CV.pdf",   // the PDF lives in public/ — write the path WITHOUT "public"
+  photo: "",                      // e.g. "/photo.jpg" after putting photo.jpg in public/
+};
+
+// --- Hero (first screen) ---
+export const HERO = {
+  headline: ["WEBGIS &", "GEOVIS DEV."],
+  tagline: "I build interactive maps that make seismic and disaster data easy to read — so people can respond faster when it matters.",
+  sub: "Copernicus Master in Digital Earth student (GeoVIS track) with hands-on experience shipping WebGIS platforms for earthquake monitoring.",
+};
+
+// --- About ---
+export const ABOUT = {
+  paragraphs: [
+    "I'm Luyao, a WebGIS frontend developer and an explorer at heart. I studied Information Management at the Institute of Disaster Prevention, where I learned how much faster people can act when spatial data is presented clearly.",
+    "During my internship at GeoQuater Digital Earth I led the frontend of four seismic WebGIS projects — two of them went into production while I was there. Today I'm pursuing the Copernicus Master in Digital Earth (Erasmus Mundus, GeoVIS track) in Salzburg and Olomouc.",
+    "I'm looking for an internship where I can build map-based tools for Earth observation, disaster risk or environmental data.",
+  ],
+};
+
+// --- Projects ---
+// media: { type: "youtube", id } | { type: "video", src } | { type: "image", src }
+const GH = `https://raw.githubusercontent.com/${PROFILE.github}/image-store/main`;
+
+export const PROJECTS = [
+  {
+    label: "WebGIS Engineering",
+    title: "Xinjiang Urban Active Fault Detection & Seismic Hazard Assessment DB",
+    period: "Dec 2023 – Apr 2024",
+    summary: "A WebGIS platform for managing active-fault detection, risk census, drilling, thematic mapping and ground-motion parameters across Xinjiang's cities.",
+    highlights: [
+      "Built 20+ pages across the map view and 7 business modules",
+      "Sped up OpenLayers map loading by 32%",
+      "Wrapped shared components and utilities to cut duplicated code",
+      "Cross-browser testing on Chrome, Firefox and Edge",
+    ],
+    tags: ["Vue.js", "OpenLayers", "GeoServer"],
+    meta: [["Type", "Enterprise WebGIS"], ["Role", "Frontend Developer"]],
+    media: [{ type: "youtube", id: "MPdzTuXMIe0" }],
+  },
+  {
+    label: "System Architecture",
+    title: "China Seismic Test Site — On-site Work Management System",
+    period: "Nov 2023 – Mar 2024",
+    summary: "A management system for drilling projects at a national seismic test site, combining map layers with task statistics for staff, managers and construction teams.",
+    highlights: [
+      "Designed role-based access control (RBAC) for 3 user roles",
+      "Built 5 core pages: login, construction units, drilling tasks and more",
+      "Implemented notifications and task-review workflows",
+    ],
+    tags: ["Vue.js", "OpenLayers", "GeoServer", "RBAC"],
+    meta: [["Type", "Management System"], ["Focus", "Access Control & Workflow"]],
+    media: [
+      { type: "video", src: `${GH}/work1/work1_video.mp4` },
+      { type: "image", src: `${GH}/work1/login.jpg` },
+      { type: "image", src: `${GH}/work1/任务统计.jpg` },
+      { type: "image", src: `${GH}/work1/数据管理.jpg` },
+    ],
+  },
+  {
+    label: "Full-Stack & Viz",
+    title: "ETAS-based Aftershock Prediction System",
+    period: "Sep 2023 – May 2024",
+    summary: "A full-stack system that applies the ETAS model to historical earthquake data and maps the spatial probability of aftershocks.",
+    highlights: [
+      "REST API in Spring Boot handling 8,000+ seismic records",
+      "Lazy-loaded map markers: 64% faster response",
+      "Python crawler and pandas/NumPy pipeline for CENC earthquake data",
+    ],
+    tags: ["Vue.js", "Baidu Maps API", "Spring Boot", "Java", "Python", "SQL"],
+    meta: [["Type", "Full-Stack System"], ["Role", "Full-Stack Developer"]],
+    media: [{ type: "image", src: `${GH}/aftershock/prediction_result.jpg` }],
+  },
+];
+
+// --- Experience & Education (newest first) ---
+export const EXPERIENCE = [
+  {
+    period: "Oct 2026 — Sep 2028",
+    role: "Copernicus Master in Digital Earth",
+    org: "Erasmus Mundus Joint Master · GeoVIS track",
+    place: "Salzburg, Austria & Olomouc, Czechia",
+    type: "Education",
+    desc: "Joint master's in Earth observation, geoinformatics and geovisualisation.",
+    points: [],
+  },
+  {
+    period: "Oct 2023 — Apr 2024",
+    role: "Front-End Development Engineer",
+    org: "GeoQuater Digital Earth (Beijing) Technology",
+    place: "Hebei, China",
+    type: "Internship",
+    desc: "Led frontend development for 4 seismic WebGIS projects; 2 were launched and put into use during the internship with positive client feedback.",
+    points: [],
+  },
+  {
+    period: "Oct 2020 — Jun 2024",
+    role: "B.Eng. Information Management & Information Systems",
+    org: "Institute of Disaster Prevention",
+    place: "Hebei, China",
+    type: "Education",
+    desc: "Core courses: GIS Principles & Applications, Data Structures & Algorithms, Web Programming, Machine Learning.",
+    points: [
+      "Average 90/100 · Top 5% in major",
+      "President's Scholarship (2021) · First-Class Scholarship (2022, 2023)",
+    ],
+  },
+];
+
+// --- Skills ---
+// icon: one of "globe" | "layout" | "server" | "terminal"
+export const SKILLS = [
+  { title: "WebGIS & Mapping", icon: "globe", items: ["OpenLayers", "GeoServer", "Baidu Maps API", "ArcGIS"] },
+  { title: "Frontend", icon: "layout", items: ["JavaScript", "Vue.js", "React", "HTML / CSS", "Element UI", "Tailwind CSS"] },
+  { title: "Backend & Data", icon: "server", items: ["Java", "Spring Boot", "Python", "pandas / NumPy", "SQL", "C / C++"] },
+  { title: "Tools", icon: "terminal", items: ["Git", "VS Code", "IntelliJ IDEA"] },
+];
