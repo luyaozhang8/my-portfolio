@@ -1,22 +1,35 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Mail, MapPin, ChevronRight, ChevronLeft, Github, Linkedin, Terminal, Map, Database, Code2, Globe, Layout, Cpu, ArrowUpRight, GraduationCap, Play, Layers, Server, ArrowRight, MousePointerClick } from 'lucide-react';
+import { Mail, Phone, Github, Linkedin, Terminal, Globe, Layout, ArrowUpRight, FileText, MapPin, Languages } from 'lucide-react';
+
+// =====================================================================
+// PROFILE — edit your personal details here.
+// Any field left as an empty string "" is simply hidden on the page.
+// =====================================================================
+const PROFILE = {
+  name: "Luyao Zhang",
+  email: "luyao121401@gmail.com",
+  github: "luyaozhang8",
+  linkedin: "",       // e.g. "https://www.linkedin.com/in/your-name"
+  phone: "",          // e.g. "+43 660 1234567" (a European number, or leave empty)
+  location: "",       // e.g. "Based in Vienna, Austria"
+  workStatus: "",     // e.g. "EU work permit" / "Open to relocation"
+  languages: "",      // e.g. "English (C1) · German (B1) · Chinese (native)"
+  cvUrl: "",          // put your CV PDF in /public (e.g. public/Luyao_Zhang_CV.pdf) and set "/Luyao_Zhang_CV.pdf"
+};
+
+const GH_ASSETS = `https://raw.githubusercontent.com/${PROFILE.github}/image-store/main`;
 
 /**
- * Luyao Zhang's Portfolio - FINAL REVISION
- * Theme: CDE Application
- * Updates:
- * 1. Cover Page: Full-screen text overlay with "Click to Enter" hint.
- * 2. Project 1: Role adjusted to "Implementation", scope expanded (drilling, mapping, parameters).
- * 3. Project 3:
- * - Layout: Strictly enforced 8:4 ratio (Image 8 / Text 4).
- * - Content: Single image (no zoom), description fixed (Aftershock focus, removed Beijing).
- * 4. Academic: Updated "Data Structures" to "Emergency Info Mgmt & Platform Implementation".
+ * Luyao Zhang's Portfolio — job-search edition (Europe)
+ * - Removed the "Click to enter" cover page; the intro now sits directly in the hero.
+ * - Removed the custom cursor (native cursor is better for accessibility).
+ * - Contact section reworked for job applications; details live in PROFILE above.
  */
 
 // --- Assets Configuration ---
 const ASSETS = {
   // Cover Image
-  cover: "https://raw.githubusercontent.com/luyao121401-coder/image-store/main/work1/bromo.jpg",
+  cover: `${GH_ASSETS}/work1/bromo.jpg`,
 
   // Project 1: Xinjiang (YouTube)
   project1: [
@@ -25,94 +38,19 @@ const ASSETS = {
 
   // Project 2: Field Work System (Video + 3 Images)
   project2: [
-    { type: 'video', src: "https://raw.githubusercontent.com/luyao121401-coder/image-store/main/work1/work1_video.mp4" },
-    { type: 'image', src: "https://raw.githubusercontent.com/luyao121401-coder/image-store/main/work1/login.jpg" },
-    { type: 'image', src: "https://raw.githubusercontent.com/luyao121401-coder/image-store/main/work1/任务统计.jpg" },
-    { type: 'image', src: "https://raw.githubusercontent.com/luyao121401-coder/image-store/main/work1/数据管理.jpg" }
+    { type: 'video', src: `${GH_ASSETS}/work1/work1_video.mp4` },
+    { type: 'image', src: `${GH_ASSETS}/work1/login.jpg` },
+    { type: 'image', src: `${GH_ASSETS}/work1/任务统计.jpg` },
+    { type: 'image', src: `${GH_ASSETS}/work1/数据管理.jpg` }
   ],
 
   // Project 3: ETAS (Single Image - Prediction Result)
   project3: [
-    { type: 'image', src: "https://raw.githubusercontent.com/luyao121401-coder/image-store/main/aftershock/prediction_result.jpg" }
+    { type: 'image', src: `${GH_ASSETS}/aftershock/prediction_result.jpg` }
   ]
 };
 
 // --- Components ---
-
-const CustomCursor = () => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-
-  useEffect(() => {
-    const onMouseMove = (e) => setPosition({ x: e.clientX, y: e.clientY });
-    const handleMouseOver = (e) => {
-      const isInteractive = e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('.interactive');
-      setIsHovering(!!isInteractive);
-    };
-    window.addEventListener('mousemove', onMouseMove);
-    document.body.addEventListener('mouseover', handleMouseOver);
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      document.body.removeEventListener('mouseover', handleMouseOver);
-    };
-  }, []);
-
-  return (
-    <div
-      className="fixed pointer-events-none z-[9999] mix-blend-difference flex items-center justify-center transition-transform duration-100 ease-out hidden md:flex"
-      style={{ left: position.x, top: position.y, transform: `translate(-50%, -50%) scale(${isHovering ? 2.5 : 1})` }}
-    >
-      <div className={`rounded-full bg-white transition-all duration-300 ${isHovering ? 'w-8 h-8 opacity-100' : 'w-4 h-4 opacity-80'}`} />
-    </div>
-  );
-};
-
-// --- Updated Cover Page (Text Overlay Layout) ---
-const CoverPage = ({ onEnter }) => {
-  return (
-    <div
-      className="fixed inset-0 z-[100] bg-zinc-900 text-white flex flex-col items-center justify-center cursor-pointer group overflow-hidden"
-      onClick={onEnter}
-    >
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={ASSETS.cover}
-          alt="Cover"
-          className="w-full h-full object-cover transition-transform duration-[3s] ease-out group-hover:scale-105"
-          onError={(e) => { e.target.style.display='none'; e.target.parentElement.style.backgroundColor='#18181b'; }}
-        />
-        {/* Dark Overlay for Text Readability */}
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
-      </div>
-
-      {/* Centered Content */}
-      <div className="relative z-10 max-w-4xl px-8 text-center flex flex-col items-center">
-        <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 leading-tight drop-shadow-xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          Hello,<br/> I'm Luyao.
-        </h1>
-        <div className="h-1.5 w-24 bg-emerald-500 mb-12 rounded-full shadow-lg shadow-emerald-500/50"></div>
-
-        <div className="space-y-6 text-zinc-200 text-xl md:text-2xl leading-relaxed font-light drop-shadow-md max-w-3xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-200">
-          <p>
-            I’m <span className="text-white font-medium">Luyao Zhang</span>, a WebGIS Frontend Developer and an explorer at heart. I love exploring everything about location and space, and I have the passion and skills to turn the unknown into clear, useful knowledge.
-          </p>
-          <p>
-            My goal is to break down the barriers between people and spatiotemporal data, speed up response in emergency and disaster situations, and create more intuitive, powerful visualization tools to make the Digital Earth more accessible and inclusive for everyone.
-          </p>
-        </div>
-      </div>
-
-      {/* Click Hint */}
-      <div className="absolute bottom-16 z-20 flex flex-col items-center animate-bounce">
-        <span className="text-xs font-bold tracking-[0.3em] uppercase text-emerald-400 mb-3 drop-shadow-sm">Click Anywhere to Enter</span>
-        <div className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center bg-white/10 backdrop-blur-sm group-hover:bg-emerald-500 group-hover:border-emerald-500 transition-all duration-300">
-          <MousePointerClick size={20} className="text-white" />
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const ProjectSlider = ({ slides, title }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -192,38 +130,54 @@ const SimpleCard = ({ children, className = "" }) => {
 };
 
 const App = () => {
-  const [showCover, setShowCover] = useState(true);
-
   useEffect(() => {
-    if (!showCover) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('opacity-100', 'translate-y-0'); });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    }
-  }, [showCover]);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('opacity-100', 'translate-y-0'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
-  if (showCover) return <><CustomCursor /><CoverPage onEnter={() => setShowCover(false)} /></>;
+  const facts = [
+    PROFILE.location && { icon: <MapPin size={14} />, text: PROFILE.location },
+    PROFILE.workStatus && { icon: <ArrowUpRight size={14} />, text: PROFILE.workStatus },
+    PROFILE.languages && { icon: <Languages size={14} />, text: PROFILE.languages },
+  ].filter(Boolean);
+
+  const contacts = [
+    PROFILE.email && { icon: <Mail />, label: 'Email', text: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    PROFILE.linkedin && { icon: <Linkedin />, label: 'LinkedIn', text: PROFILE.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '').replace(/\/$/, ''), href: PROFILE.linkedin },
+    PROFILE.github && { icon: <Github />, label: 'GitHub', text: PROFILE.github, href: `https://github.com/${PROFILE.github}` },
+    PROFILE.phone && { icon: <Phone />, label: 'Phone', text: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}` },
+  ].filter(Boolean);
 
   return (
-    <div className="bg-zinc-50 text-zinc-900 font-sans selection:bg-zinc-900 selection:text-white scroll-smooth cursor-none relative animate-in fade-in duration-1000">
-      <CustomCursor />
+    <div className="bg-zinc-50 text-zinc-900 font-sans selection:bg-zinc-900 selection:text-white scroll-smooth relative">
       <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#000 0.5px, transparent 0.5px), linear-gradient(90deg, #000 0.5px, transparent 0.5px)', backgroundSize: '40px 40px' }}></div>
 
       <nav className="fixed top-0 w-full z-50 mix-blend-difference py-8 px-8 md:px-12 flex justify-between items-center text-white backdrop-blur-[2px]">
         <div className="text-xl font-bold tracking-[0.2em]">LY.ZHANG</div>
         <div className="hidden md:flex space-x-12 text-[10px] font-bold tracking-[0.3em] uppercase">
           {['Research', 'Timeline', 'Stack', 'Contact'].map((item) => (<a key={item} href={`#${item.toLowerCase()}`} className="hover:text-zinc-400">{item}</a>))}
+          {PROFILE.cvUrl && <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 border-b border-current">CV ↓</a>}
         </div>
       </nav>
 
       {/* Hero */}
       <section className="h-screen flex flex-col justify-center px-8 md:px-24 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal opacity-0 translate-y-12 transition-all duration-[1.5s]">
-          <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— Portfolio 2026</span>
+          <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— {PROFILE.name} · WebGIS Frontend Developer</span>
           <h1 className="text-[12vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-12">GEOSPATIAL DEV <br /><span className="italic font-light text-zinc-400">&</span> RESEARCHER.</h1>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-12">
-            <p className="max-w-xl text-2xl text-zinc-600 font-light leading-relaxed">Specializing in the intersection of <span className="text-zinc-900 font-medium">Earth Observation</span> and <span className="text-zinc-900 font-medium">WebGIS Architecture</span> to make the Digital Earth accessible.</p>
+            <div className="max-w-xl">
+              <p className="text-2xl text-zinc-600 font-light leading-relaxed">Specializing in the intersection of <span className="text-zinc-900 font-medium">Earth Observation</span> and <span className="text-zinc-900 font-medium">WebGIS Architecture</span> to make the Digital Earth accessible.</p>
+              <p className="mt-4 text-base text-zinc-500 leading-relaxed">I turn complex spatiotemporal data into clear, interactive maps — with a focus on seismic monitoring, disaster response and emergency management.</p>
+              {facts.length > 0 && (
+                <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-700">
+                  {facts.map((f, i) => (<li key={i} className="flex items-center gap-2"><span className="text-emerald-600">{f.icon}</span>{f.text}</li>))}
+                </ul>
+              )}
+            </div>
             <a href="#research" className="group flex items-center gap-6 cursor-pointer interactive">
               <div className="flex flex-col text-right"><span className="text-xs font-bold tracking-widest uppercase">Explore Portfolio</span></div>
               <div className="w-16 h-16 rounded-full border border-zinc-200 flex items-center justify-center group-hover:bg-zinc-900 group-hover:text-white transition-all duration-500 hover:scale-110"><ArrowUpRight size={24} /></div>
@@ -341,15 +295,24 @@ const App = () => {
 
       {/* Footer */}
       <section id="contact" className="py-40 bg-zinc-900 text-white px-8 relative overflow-hidden z-10 text-center">
-        <span className="text-xs font-bold tracking-[0.5em] text-zinc-500 mb-12 block uppercase">Application For Admission</span>
+        <span className="text-xs font-bold tracking-[0.5em] text-emerald-400 mb-12 block uppercase">Open to WebGIS &amp; Frontend Roles in Europe</span>
         <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-12 uppercase text-zinc-300">UNVEILING COMPLEXITY.<br/> EMPOWERING RESCUE.</h2>
-        <p className="text-zinc-400 text-xl font-light mb-24 max-w-3xl mx-auto">Delivering a qualitative leap for emergency services through high-interactivity visualization of complex spatiotemporal data.</p>
-        <div className="grid md:grid-cols-3 gap-12 max-w-4xl mx-auto mb-40">
-            <div className="group flex flex-col items-center p-8 border border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/50 transition-all rounded-sm interactive"><Mail className="mb-4 text-zinc-500 group-hover:text-white" /><div className="text-sm font-bold tracking-widest uppercase text-zinc-500 mb-2">Email</div><div className="text-lg font-light text-zinc-300">Z13938759439@163.com</div></div>
-            <div className="group flex flex-col items-center p-8 border border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/50 transition-all rounded-sm interactive"><Github className="mb-4 text-zinc-500 group-hover:text-white" /><div className="text-sm font-bold tracking-widest uppercase text-zinc-500 mb-2">GitHub Profile</div><div className="flex gap-4"><a href="https://github.com/luyao121401-coder" target="_blank" rel="noopener noreferrer" className="hover:text-white underline text-zinc-300">luyao121401-coder</a></div></div>
-            <div className="group flex flex-col items-center p-8 border border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/50 transition-all rounded-sm interactive"><MapPin className="mb-4 text-zinc-500 group-hover:text-white" /><div className="text-sm font-bold tracking-widest uppercase text-zinc-500 mb-2">Mobile</div><div className="text-lg font-light text-zinc-300">+86 139-3875-9439</div></div>
+        <p className="text-zinc-400 text-xl font-light mb-16 max-w-3xl mx-auto">I build high-interactivity visualizations of complex spatiotemporal data for emergency services and Earth-observation teams. Let&rsquo;s talk.</p>
+        {PROFILE.cvUrl && (
+          <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 mb-20 px-8 py-4 bg-white text-zinc-900 text-sm font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-400 transition-colors">
+            <FileText size={18} /> Download CV
+          </a>
+        )}
+        <div className={`grid gap-6 max-w-5xl mx-auto mb-32 ${contacts.length >= 4 ? 'md:grid-cols-2 lg:grid-cols-4' : contacts.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+          {contacts.map((c) => (
+            <a key={c.label} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="group flex flex-col items-center p-8 border border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/50 transition-all rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400">
+              <span className="mb-4 text-zinc-500 group-hover:text-white">{c.icon}</span>
+              <span className="text-sm font-bold tracking-widest uppercase text-zinc-500 mb-2">{c.label}</span>
+              <span className="text-lg font-light text-zinc-300 group-hover:text-white break-all">{c.text}</span>
+            </a>
+          ))}
         </div>
-        <div className="flex justify-center border-t border-zinc-800 pt-12 text-zinc-500 text-[10px] font-bold tracking-[0.3em] uppercase">© 2026 Luyao Zhang — Digital Earth Researcher</div>
+        <div className="flex justify-center border-t border-zinc-800 pt-12 text-zinc-500 text-[10px] font-bold tracking-[0.3em] uppercase">© {new Date().getFullYear()} {PROFILE.name} — WebGIS Developer</div>
         <div className="absolute inset-0 z-[-1] opacity-20"><div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.1),transparent_50%)]"></div></div>
       </section>
     </div>
