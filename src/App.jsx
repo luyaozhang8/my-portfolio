@@ -9,12 +9,12 @@ const PROFILE = {
   name: "Luyao Zhang",
   email: "luyao121401@gmail.com",
   github: "luyaozhang8",
-  linkedin: "",       // e.g. "https://www.linkedin.com/in/your-name"
-  phone: "",          // e.g. "+43 660 1234567" (a European number, or leave empty)
-  location: "",       // e.g. "Based in Vienna, Austria"
-  workStatus: "",     // e.g. "EU work permit" / "Open to relocation"
-  languages: "",      // e.g. "English (C1) · German (B1) · Chinese (native)"
-  cvUrl: "",          // put your CV PDF in /public (e.g. public/Luyao_Zhang_CV.pdf) and set "/Luyao_Zhang_CV.pdf"
+  linkedin: "linkdin.com/in/luyao-zhang-a469053b6",       // e.g. "https://www.linkedin.com/in/your-name"
+  phone: ""+43 67761823245,          // e.g. "+43 660 1234567" (a European number, or leave empty)
+  location: "Based in Salzburg, Austria",       // e.g. "Based in Vienna, Austria"
+  workStatus: "Seeking internship",     // e.g. "EU work permit" / "Open to relocation"
+  languages: "English (C1), Chinese (native)",      // e.g. "English (C1) · German (B1) · Chinese (native)"
+  cvUrl: "public/Luyao_Zhang_CV.pdf",          // put your CV PDF in /public (e.g. public/Luyao_Zhang_CV.pdf) and set "/Luyao_Zhang_CV.pdf"
 };
 
 const GH_ASSETS = `https://raw.githubusercontent.com/${PROFILE.github}/image-store/main`;
