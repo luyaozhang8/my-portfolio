@@ -63,7 +63,7 @@ export default function MediaSlider({ slides, title }: Props) {
         </div>
       )}
 
-      <div className="absolute top-5 right-5 z-20 flex gap-2">
+      <div className="absolute bottom-5 right-5 z-20 flex gap-2">
         {current.type === 'video' && <Badge live>Demo</Badge>}
         {current.type === 'image' && <Badge>Gallery</Badge>}
         {current.type === 'embed' && (
