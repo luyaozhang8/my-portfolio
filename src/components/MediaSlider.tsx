@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import type { Media } from '../types';
 
@@ -44,7 +44,7 @@ export default function MediaSlider({ slides, title }: Props) {
               />
             )}
             {slide.type === 'embed' && (
-              <iframe src={slide.src} className="w-full h-full bg-white" title={slide.title ?? title} loading="lazy" />
+              <ScaledEmbed src={slide.src} title={slide.title ?? title} />
             )}
           </div>
         ))}
@@ -77,6 +77,49 @@ export default function MediaSlider({ slides, title }: Props) {
           </a>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Desktop web apps need a wide viewport. The page is rendered at a desktop size
+ * (at least MIN_WIDTH px wide) and scaled down to fit the box, so small boxes show
+ * the whole interface instead of a cropped corner.
+ */
+const MIN_WIDTH = 1280;
+
+function ScaledEmbed({ src, title }: { src: string; title: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const update = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const scale = size.w ? Math.min(1, size.w / MIN_WIDTH) : 1;
+
+  return (
+    <div ref={box} className="absolute inset-0 overflow-hidden bg-white">
+      {size.w > 0 && (
+        <iframe
+          src={src}
+          title={title}
+          loading="lazy"
+          className="border-0 bg-white"
+          style={{
+            width: size.w / scale,
+            height: size.h / scale,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top left',
+          }}
+        />
+      )}
     </div>
   );
 }
