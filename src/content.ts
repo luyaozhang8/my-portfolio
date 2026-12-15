@@ -75,12 +75,12 @@ export const PROJECTS: Project[] = [
       "Sped up OpenLayers map loading by 32%",
       "Wrapped shared components and utilities to cut duplicated code",
       "Cross-browser testing on Chrome, Firefox and Edge",
-      "Rebuilt as a public live demo with open European data (EFSM20, EMSC) and an EN/DE/ZH interface",
+      "Live demo: the same system with the client data swapped for open European data, so it can be shown publicly",
     ],
-    tags: ["Vue.js", "OpenLayers", "GeoServer", "vue-i18n"],
+    tags: ["Vue.js", "OpenLayers", "GeoServer"],
     meta: [["Type", "Enterprise WebGIS"], ["Role", "Frontend Developer"]],
     media: [
-      { type: "embed", src: "https://active-fault-explorer-demo.vercel.app", title: "Active Fault & Seismic Hazard Explorer (live demo)" },
+      { type: "embed", src: "https://active-fault-explorer-demo.vercel.app", title: "Live demo (open-data version)" },
       { type: "youtube", id: "MPdzTuXMIe0" },
     ],
     links: {
