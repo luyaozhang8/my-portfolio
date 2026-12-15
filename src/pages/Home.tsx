@@ -1,0 +1,157 @@
+import { Fragment, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import { ArrowDown, Briefcase, Check, Database, FileText, Globe, Languages, Layout, Map, MapPin, Server, Terminal } from 'lucide-react';
+import { ABOUT, EXPERIENCE, HERO, PROFILE, PROJECTS, SKILLS } from '../content';
+import type { SkillGroup } from '../types';
+import { useReveal, usePageTitle } from '../hooks';
+import MediaSlider from '../components/MediaSlider';
+import { ProjectLinks, SectionTitle, Tag } from '../components/ui';
+
+const SKILL_ICONS: Record<SkillGroup['icon'], typeof Globe> = {
+  globe: Globe, layout: Layout, server: Server, terminal: Terminal, database: Database, map: Map,
+};
+
+export default function Home() {
+  useReveal('home');
+  usePageTitle();
+
+  const facts = [
+    PROFILE.workStatus && { icon: <Briefcase size={14} />, text: PROFILE.workStatus },
+    PROFILE.location && { icon: <MapPin size={14} />, text: PROFILE.location },
+    PROFILE.languages && { icon: <Languages size={14} />, text: PROFILE.languages },
+  ].filter(Boolean) as { icon: ReactNode; text: string }[];
+
+  return (
+    <>
+      {/* ---------- Hero ---------- */}
+      <section className="min-h-screen flex flex-col justify-center px-6 md:px-24 pt-28 pb-16 max-w-[1920px] mx-auto relative overflow-hidden z-10">
+        <div className="reveal">
+          <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— {PROFILE.name} · {PROFILE.title}</span>
+          <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-12">
+            {HERO.headline[0]} <br /><span className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
+          </h1>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+            <div className="max-w-2xl">
+              <p className="text-2xl text-zinc-700 font-light leading-relaxed">{HERO.tagline}</p>
+              {HERO.sub && <p className="mt-4 text-base text-zinc-500 leading-relaxed">{HERO.sub}</p>}
+              {facts.length > 0 && (
+                <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-700">
+                  {facts.map((f) => (<li key={f.text} className="flex items-center gap-2"><span className="text-emerald-600">{f.icon}</span>{f.text}</li>))}
+                </ul>
+              )}
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+              <Link to={{ hash: '#projects' }} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-zinc-900 text-white text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-600 transition-colors">
+                View Projects <ArrowDown size={16} />
+              </Link>
+              {PROFILE.cvUrl && (
+                <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-zinc-900 text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-zinc-900 hover:text-white transition-colors">
+                  Download CV <FileText size={16} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+      </section>
+
+      {/* ---------- About ---------- */}
+      <section id="about" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <SectionTitle kicker="00 — About">Hello, <br />I'm Luyao.</SectionTitle>
+            {PROFILE.photo && <img src={PROFILE.photo} alt={PROFILE.name} className="w-56 aspect-[4/5] object-cover rounded-sm shadow-lg reveal" />}
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6 space-y-6 text-xl text-zinc-600 leading-relaxed font-light reveal">
+            {ABOUT.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Projects ---------- */}
+      <section id="projects" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
+        <SectionTitle kicker="01 — Selected Work">Projects.</SectionTitle>
+        <div className="space-y-24">
+          {PROJECTS.map((p, i) => {
+            const flip = i % 2 === 1;
+            return (
+              <Fragment key={p.slug}>
+                {i > 0 && <div className="w-full h-px bg-zinc-200/60" />}
+                <article className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center reveal">
+                  <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}><MediaSlider slides={p.media} title={p.title} /></div>
+                  <div className={`lg:col-span-5 flex flex-col justify-center ${flip ? 'lg:order-1' : ''}`}>
+                    <div className="flex flex-wrap items-center gap-4 mb-5">
+                      <span className="text-4xl font-black text-zinc-300">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-zinc-900 text-white px-2 py-1">{p.label}</span>
+                      <span className="text-xs text-zinc-400">{p.period}</span>
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-bold mb-5 leading-tight italic">
+                      <Link to={`/projects/${p.slug}`} className="hover:text-emerald-700 transition-colors">{p.title}</Link>
+                    </h3>
+                    <p className="text-zinc-600 leading-relaxed mb-5">{p.summary}</p>
+                    {p.highlights.length > 0 && (
+                      <ul className="space-y-2 mb-6">
+                        {p.highlights.map((h) => (
+                          <li key={h} className="flex gap-3 text-sm text-zinc-700"><Check size={16} className="text-emerald-600 shrink-0 mt-0.5" />{h}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="flex flex-wrap gap-2 mb-6">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+                    <ProjectLinks project={p} />
+                  </div>
+                </article>
+              </Fragment>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ---------- Experience & Education ---------- */}
+      <section id="experience" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-4"><SectionTitle kicker="02 — Background">Experience & <br />Education.</SectionTitle></div>
+          <div className="lg:col-span-8 space-y-14 reveal">
+            {EXPERIENCE.map((item) => (
+              <div key={item.role} className="relative pl-8 border-l border-zinc-200 hover:border-zinc-900 transition-colors duration-500">
+                <div className="absolute left-[-5px] top-0 w-2.5 h-2.5 bg-zinc-900 rounded-full ring-4 ring-zinc-50" />
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <span className="text-xs font-bold tracking-[0.2em] text-zinc-400 uppercase">{item.period}</span>
+                  <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${item.type === 'Education' ? 'border-emerald-200 text-emerald-700' : 'border-zinc-300 text-zinc-500'}`}>{item.type}</span>
+                </div>
+                <h3 className="text-2xl font-bold italic mb-1">{item.role}</h3>
+                <p className="text-sm font-medium text-zinc-500 mb-4">{item.org}{item.place && ` · ${item.place}`}</p>
+                {item.desc && <p className="text-zinc-600 text-lg leading-relaxed max-w-2xl">{item.desc}</p>}
+                {item.points && item.points.length > 0 && (
+                  <ul className="mt-3 space-y-1">
+                    {item.points.map((pt) => (<li key={pt} className="flex gap-3 text-zinc-700"><Check size={16} className="text-emerald-600 shrink-0 mt-1" />{pt}</li>))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Skills ---------- */}
+      <section id="skills" className="py-24 bg-zinc-100 px-6 md:px-24 relative z-10 border-y border-zinc-200 scroll-mt-20">
+        <div className="max-w-[1800px] mx-auto">
+          <SectionTitle kicker="03 — Toolkit">Skills.</SectionTitle>
+          <div className="grid sm:grid-cols-2 gap-6 reveal">
+            {SKILLS.map((group) => {
+              const Icon = SKILL_ICONS[group.icon] ?? Globe;
+              return (
+                <div key={group.title} className="group p-8 md:p-10 bg-white border border-zinc-200 rounded-sm transition-all duration-300 hover:border-zinc-400 hover:shadow-lg">
+                  <div className="w-12 h-12 mb-6 flex items-center justify-center bg-zinc-100 text-zinc-900 rounded-sm group-hover:bg-zinc-900 group-hover:text-white transition-colors"><Icon /></div>
+                  <h3 className="font-bold tracking-tight text-2xl italic mb-4">{group.title}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((s) => (<span key={s} className="text-[10px] font-bold tracking-widest uppercase border border-zinc-100 bg-zinc-50 px-3 py-1.5 rounded-sm group-hover:border-zinc-200 transition-colors">{s}</span>))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

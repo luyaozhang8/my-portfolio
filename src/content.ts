@@ -1,12 +1,16 @@
 // =====================================================================
 // CONTENT — all the text on your portfolio lives in this file.
-// Edit text here; you never need to touch App.jsx for content changes.
+// Edit text here; you never need to touch the other files for content.
 //
 // Rules so the site keeps building:
 //   • every text value is wrapped in "double quotes"
 //   • every line inside { } or [ ] ends with a comma
 //   • a field left as "" is simply hidden on the page
+//   • if something is wrong, the Vercel build stops and tells you the
+//     line number — the live site keeps showing the last good version
 // =====================================================================
+
+import type { Project, ExperienceItem, SkillGroup } from './types';
 
 export const PROFILE = {
   name: "Luyao Zhang",
@@ -20,30 +24,48 @@ export const PROFILE = {
   languages: "English (C1), Chinese (native)",
   cvUrl: "/Luyao_Zhang_CV.pdf",   // the PDF lives in public/ — write the path WITHOUT "public"
   photo: "",                      // e.g. "/photo.jpg" after putting photo.jpg in public/
+  siteUrl: "https://portfolioluyao.vercel.app",
 };
 
 // --- Hero (first screen) ---
 export const HERO = {
-  headline: ["WEBGIS &", "GEOVIS DEV."],
-  tagline: "I build interactive maps that make seismic and disaster data easy to read — so people can respond faster when it matters.",
+  headline: ["WEBGIS &", "GEOVIS DEV."] as [string, string],
+  tagline: "I build interactive web maps and geospatial dashboards — most recently for earthquake monitoring and seismic hazard data.",
   sub: "Copernicus Master in Digital Earth student (GeoVIS track) with hands-on experience shipping WebGIS platforms for earthquake monitoring.",
 };
 
 // --- About ---
 export const ABOUT = {
   paragraphs: [
-    "I'm Luyao, a WebGIS frontend developer and an explorer at heart. I studied Information Management at the Institute of Disaster Prevention, where I learned how much faster people can act when spatial data is presented clearly.",
-    "During my internship at GeoQuater Digital Earth I led the frontend of four seismic WebGIS projects — two of them went into production while I was there. Today I'm pursuing the Copernicus Master in Digital Earth (Erasmus Mundus, GeoVIS track) in Salzburg and Olomouc.",
-    "I'm looking for an internship where I can build map-based tools for Earth observation, disaster risk or environmental data.",
+    "I'm Luyao, a WebGIS frontend developer and an explorer at heart. I hold a B.Eng. in Information Management and Information Systems — a computer-science-oriented program — from the Institute of Disaster Prevention, where courses in GIS and web programming got me into building software around maps and spatial data.",
+    "During my internship at GeoQuater Digital Earth I led the frontend of four seismic WebGIS projects with Vue.js, OpenLayers and GeoServer — two of them went into production while I was there. Today I'm pursuing the Copernicus Master in Digital Earth (Erasmus Mundus, GeoVIS track) in Salzburg and Olomouc.",
+    "I'm looking for a WebGIS development internship — building web maps, geospatial dashboards or data-visualisation tools.",
   ],
 };
 
 // --- Projects ---
-// media: { type: "youtube", id } | { type: "video", src } | { type: "image", src }
-const GH = `https://raw.githubusercontent.com/${PROFILE.github}/image-store/main`;
+// Each project gets a card on the home page AND its own page at /projects/<slug>.
+//
+// media — what is shown in the big preview box (several = a slideshow):
+//   { type: "image", src: "/images/projects/xxx.webp" }   ← files in public/images/projects/
+//   { type: "video", src: "/images/projects/xxx.mp4" }
+//   { type: "youtube", id: "VIDEO_ID" }
+//   { type: "embed", src: "https://your-project.vercel.app", title: "My project" }
+//        ↑ shows your live web page inside the box (it must allow being embedded)
+//
+// links (optional) — buttons on the card and the project page:
+//   links: { live: "https://your-project.vercel.app", code: "https://github.com/luyaozhang8/your-repo" },
+//
+// caseStudy (optional) — extra sections on the project page, e.g.:
+//   caseStudy: [
+//     { heading: "The challenge", paragraphs: ["...", "..."] },
+//     { heading: "What I built", bullets: ["...", "..."] },
+//     { heading: "Screenshots", images: [{ src: "/images/projects/xxx.webp", caption: "..." }] },
+//   ],
 
-export const PROJECTS = [
+export const PROJECTS: Project[] = [
   {
+    slug: "xinjiang-fault-db",
     label: "WebGIS Engineering",
     title: "Xinjiang Urban Active Fault Detection & Seismic Hazard Assessment DB",
     period: "Dec 2023 – Apr 2024",
@@ -59,6 +81,7 @@ export const PROJECTS = [
     media: [{ type: "youtube", id: "MPdzTuXMIe0" }],
   },
   {
+    slug: "seismic-test-site",
     label: "System Architecture",
     title: "China Seismic Test Site — On-site Work Management System",
     period: "Nov 2023 – Mar 2024",
@@ -71,13 +94,14 @@ export const PROJECTS = [
     tags: ["Vue.js", "OpenLayers", "GeoServer", "RBAC"],
     meta: [["Type", "Management System"], ["Focus", "Access Control & Workflow"]],
     media: [
-      { type: "video", src: `${GH}/work1/work1_video.mp4` },
-      { type: "image", src: `${GH}/work1/login.jpg` },
-      { type: "image", src: `${GH}/work1/任务统计.jpg` },
-      { type: "image", src: `${GH}/work1/数据管理.jpg` },
+      { type: "video", src: "/images/projects/test-site-demo.mp4" },
+      { type: "image", src: "/images/projects/test-site-login.webp", alt: "Login page" },
+      { type: "image", src: "/images/projects/test-site-task-stats.webp", alt: "Task statistics with map layers" },
+      { type: "image", src: "/images/projects/test-site-data-management.webp", alt: "Data management view" },
     ],
   },
   {
+    slug: "etas-aftershock",
     label: "Full-Stack & Viz",
     title: "ETAS-based Aftershock Prediction System",
     period: "Sep 2023 – May 2024",
@@ -89,12 +113,12 @@ export const PROJECTS = [
     ],
     tags: ["Vue.js", "Baidu Maps API", "Spring Boot", "Java", "Python", "SQL"],
     meta: [["Type", "Full-Stack System"], ["Role", "Full-Stack Developer"]],
-    media: [{ type: "image", src: `${GH}/aftershock/prediction_result.jpg` }],
+    media: [{ type: "image", src: "/images/projects/etas-prediction-result.webp", alt: "Aftershock probability map" }],
   },
 ];
 
 // --- Experience & Education (newest first) ---
-export const EXPERIENCE = [
+export const EXPERIENCE: ExperienceItem[] = [
   {
     period: "Oct 2026 — Sep 2028",
     role: "Copernicus Master in Digital Earth",
@@ -102,7 +126,6 @@ export const EXPERIENCE = [
     place: "Salzburg, Austria & Olomouc, Czechia",
     type: "Education",
     desc: "Joint master's in Earth observation, geoinformatics and geovisualisation.",
-    points: [],
   },
   {
     period: "Oct 2023 — Apr 2024",
@@ -111,7 +134,6 @@ export const EXPERIENCE = [
     place: "Hebei, China",
     type: "Internship",
     desc: "Led frontend development for 4 seismic WebGIS projects; 2 were launched and put into use during the internship with positive client feedback.",
-    points: [],
   },
   {
     period: "Oct 2020 — Jun 2024",
@@ -128,8 +150,8 @@ export const EXPERIENCE = [
 ];
 
 // --- Skills ---
-// icon: one of "globe" | "layout" | "server" | "terminal"
-export const SKILLS = [
+// icon: "globe" | "layout" | "server" | "terminal" | "database" | "map"
+export const SKILLS: SkillGroup[] = [
   { title: "WebGIS & Mapping", icon: "globe", items: ["OpenLayers", "GeoServer", "Baidu Maps API", "ArcGIS"] },
   { title: "Frontend", icon: "layout", items: ["JavaScript", "Vue.js", "React", "HTML / CSS", "Element UI", "Tailwind CSS"] },
   { title: "Backend & Data", icon: "server", items: ["Java", "Spring Boot", "Python", "pandas / NumPy", "SQL", "C / C++"] },

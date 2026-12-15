@@ -1,0 +1,91 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { ExternalLink } from 'lucide-react';
+import type { Media } from '../types';
+
+interface Props {
+  slides: Media[];
+  title: string;
+}
+
+/** Big preview box for a project: images, videos, YouTube or an embedded live web page. */
+export default function MediaSlider({ slides, title }: Props) {
+  const [index, setIndex] = useState(0);
+  const current = slides[index];
+  // Don't auto-advance away from something the visitor may be interacting with.
+  const interactive = current?.type === 'embed' || current?.type === 'youtube';
+
+  useEffect(() => {
+    if (slides.length <= 1 || interactive) return;
+    const t = setTimeout(() => setIndex((i) => (i + 1) % slides.length), 5000);
+    return () => clearTimeout(t);
+  }, [index, slides.length, interactive]);
+
+  if (!current) return null;
+
+  return (
+    <div className="group relative overflow-hidden bg-zinc-900 rounded-sm aspect-[16/10] shadow-sm border border-zinc-200 transition-shadow duration-700 hover:shadow-2xl">
+      <div className="flex h-full transition-transform duration-1000" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {slides.map((slide, i) => (
+          <div key={i} className="min-w-full h-full relative flex items-center justify-center bg-zinc-900" aria-hidden={i !== index}>
+            {slide.type === 'image' && (
+              <img src={slide.src} alt={slide.alt ?? title} loading="lazy" className="w-full h-full object-cover" />
+            )}
+            {slide.type === 'video' && (
+              <video src={slide.src} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+            )}
+            {slide.type === 'youtube' && (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${slide.id}?autoplay=1&mute=1&loop=1&playlist=${slide.id}&modestbranding=1&rel=0`}
+                className="w-full h-full"
+                title={title}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+            )}
+            {slide.type === 'embed' && (
+              <iframe src={slide.src} className="w-full h-full bg-white" title={slide.title ?? title} loading="lazy" />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {slides.length > 1 && (
+        <div className="absolute bottom-5 left-6 flex gap-3 z-10">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Show slide ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-1 rounded-full transition-all duration-500 ${index === i ? 'w-12 bg-white' : 'w-4 bg-white/40'}`}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="absolute top-5 right-5 z-20 flex gap-2">
+        {current.type === 'video' && <Badge live>Demo</Badge>}
+        {current.type === 'image' && <Badge>Gallery</Badge>}
+        {current.type === 'embed' && (
+          <a
+            href={current.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-zinc-900/80 hover:bg-emerald-600 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full flex items-center gap-2 backdrop-blur-sm transition-colors"
+          >
+            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> Live · open full screen <ExternalLink size={12} />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Badge({ children, live }: { children: ReactNode; live?: boolean }) {
+  return (
+    <span className={`${live ? 'bg-red-500' : 'bg-white/20'} pointer-events-none text-white text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full flex items-center gap-2 backdrop-blur-sm`}>
+      <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+      {children}
+    </span>
+  );
+}
