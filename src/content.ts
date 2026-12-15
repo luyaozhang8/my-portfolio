@@ -76,6 +76,7 @@ export const PROJECTS: Project[] = [
       "Wrapped shared components and utilities to cut duplicated code",
       "Cross-browser testing on Chrome, Firefox and Edge",
       "Live demo: the same system with the client data swapped for open European data, so it can be shown publicly",
+      "Added to the demo: a site check and a fault-activity ranking that overlay the fault database with the earthquake catalogue, computed in the browser",
     ],
     tags: ["Vue.js", "OpenLayers", "GeoServer"],
     meta: [["Type", "Enterprise WebGIS"], ["Role", "Frontend Developer"]],
