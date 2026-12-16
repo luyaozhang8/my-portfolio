@@ -30,52 +30,56 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal">
-          {/* 名字；手机和平板上圆形头像在名字右边 */}
-          <div className="flex items-center justify-between gap-5 mb-8">
-            <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase leading-relaxed">— {PROFILE.name} · {PROFILE.title}</span>
+          {/* 宽屏：左边大圆形头像，右边文字；手机和平板：头像在名字左边 */}
+          <div className={PROFILE.avatar ? 'lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12 xl:gap-16' : ''}>
             {PROFILE.avatar && (
               <img
                 src={PROFILE.avatar}
                 alt={t.photoAlt}
-                className="lg:hidden w-24 h-24 md:w-36 md:h-36 rounded-full object-cover shrink-0 ring-4 ring-white shadow-lg"
+                className="hidden lg:block w-64 h-64 xl:w-80 xl:h-80 2xl:w-96 2xl:h-96 rounded-full object-cover ring-8 ring-white shadow-xl"
               />
             )}
-          </div>
-          <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
-            {HERO.headline[0]} <br /><span lang="en" className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
-          </h1>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-            <div className="max-w-2xl">
-              <p className="text-2xl text-zinc-700 font-light leading-relaxed">{HERO.tagline}</p>
-              {HERO.sub && <p className="mt-4 text-base text-zinc-500 leading-relaxed">{HERO.sub}</p>}
-              {facts.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-700">
-                  {facts.map((f) => (<li key={f.text} className="flex items-center gap-2"><span className="text-emerald-600">{f.icon}</span>{f.text}</li>))}
-                </ul>
-              )}
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-              <Link to={{ hash: '#projects' }} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-zinc-900 text-white text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-600 transition-colors">
-                {t.viewProjects} <ArrowDown size={16} />
-              </Link>
-              {PROFILE.cvUrl && (
-                <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-zinc-900 text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-zinc-900 hover:text-white transition-colors">
-                  {t.downloadCv} <FileText size={16} />
-                </a>
-              )}
+            <div className="min-w-0">
+              <div className="flex items-center gap-5 mb-8">
+                {PROFILE.avatar && (
+                  <img
+                    src={PROFILE.avatar}
+                    alt={t.photoAlt}
+                    className="lg:hidden w-24 h-24 md:w-36 md:h-36 rounded-full object-cover shrink-0 ring-4 ring-white shadow-lg"
+                  />
+                )}
+                <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase leading-relaxed">— {PROFILE.name} · {PROFILE.title}</span>
+              </div>
+              <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
+                {HERO.headline[0]} <br /><span lang="en" className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
+              </h1>
+              <div className={`flex flex-col justify-between gap-8 lg:gap-10 ${PROFILE.avatar ? '2xl:flex-row 2xl:items-end' : 'lg:flex-row lg:items-end lg:gap-12'}`}>
+                <div className="max-w-2xl">
+                  <p className="text-2xl text-zinc-700 font-light leading-relaxed">{HERO.tagline}</p>
+                  {HERO.sub && <p className="mt-4 text-base text-zinc-500 leading-relaxed">{HERO.sub}</p>}
+                  {facts.length > 0 && (
+                    <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-700">
+                      {facts.map((f) => (<li key={f.text} className="flex items-center gap-2"><span className="text-emerald-600">{f.icon}</span>{f.text}</li>))}
+                    </ul>
+                  )}
+                </div>
+                <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+                  <Link to={{ hash: '#projects' }} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-zinc-900 text-white text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-600 transition-colors">
+                    {t.viewProjects} <ArrowDown size={16} />
+                  </Link>
+                  {PROFILE.cvUrl && (
+                    <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-zinc-900 text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-zinc-900 hover:text-white transition-colors">
+                      {t.downloadCv} <FileText size={16} />
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
           {/* 学校与资助方 logo：首屏醒目位置 */}
           <Affiliations className="mt-10 pt-6 border-t border-zinc-200" />
         </div>
-        {/* 宽屏：大圆形头像放在首屏右侧 */}
-        {PROFILE.avatar ? (
-          <img
-            src={PROFILE.avatar}
-            alt={t.photoAlt}
-            className="hidden lg:block absolute right-24 top-[15%] w-64 h-64 xl:w-80 xl:h-80 2xl:w-96 2xl:h-96 rounded-full object-cover ring-8 ring-white shadow-xl"
-          />
-        ) : (
+        {!PROFILE.avatar && (
           <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
         )}
       </section>
