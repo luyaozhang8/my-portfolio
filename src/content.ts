@@ -369,6 +369,16 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+// --- University / funder logos: hero of the home page + footer of every page ---
+export const AFFILIATIONS: { label: string; logos: { src: string; alt: string; large?: boolean }[] } = {
+  label: "Copernicus Master in Digital Earth · Erasmus Mundus",
+  logos: [
+    { src: "/logos/uni-salzburg.webp", alt: "Universität Salzburg" },
+    { src: "/logos/palacky-olomouc.webp", alt: "Palacký University Olomouc", large: true },
+    { src: "/logos/eu-cofunded.webp", alt: "Co-funded by the European Union" },
+  ],
+};
+
 // --- Experience & Education (newest first) ---
 export const EXPERIENCE: ExperienceItem[] = [
   {
@@ -378,11 +388,6 @@ export const EXPERIENCE: ExperienceItem[] = [
     place: "Salzburg, Austria & Olomouc, Czechia",
     type: "Education",
     desc: "Joint master's in Earth observation, geoinformatics and geovisualisation.",
-    logos: [
-      { src: "/logos/uni-salzburg.webp", alt: "Universität Salzburg" },
-      { src: "/logos/palacky-olomouc.webp", alt: "Palacký University Olomouc", large: true },
-      { src: "/logos/eu-cofunded.webp", alt: "Co-funded by the European Union" },
-    ],
   },
   {
     period: "Oct 2023 — Apr 2024",

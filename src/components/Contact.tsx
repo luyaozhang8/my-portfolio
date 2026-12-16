@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { FileText, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../content';
+import Affiliations from './Affiliations';
 
 interface ContactItem { icon: ReactNode; label: string; text: string; href: string }
 
@@ -46,6 +47,10 @@ export default function Contact() {
             <span className="text-base font-light text-zinc-300 group-hover:text-white break-all">{c.text}</span>
           </a>
         ))}
+      </div>
+      {/* 学校与资助方 logo：每一页底部 */}
+      <div className="max-w-5xl mx-auto mb-16 bg-white rounded-sm px-8 py-6 flex justify-center text-left">
+        <Affiliations size="sm" />
       </div>
       <div className="flex justify-center border-t border-zinc-800 pt-10 text-zinc-500 text-[10px] font-bold tracking-[0.3em] uppercase">
         © {new Date().getFullYear()} {PROFILE.name} — {PROFILE.title}

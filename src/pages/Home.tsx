@@ -5,6 +5,7 @@ import { ABOUT, EXPERIENCE, HERO, PROFILE, SKILLS } from '../content';
 import type { SkillGroup } from '../types';
 import { useReveal, usePageTitle } from '../hooks';
 import ProjectCard from '../components/ProjectCard';
+import Affiliations from '../components/Affiliations';
 import { SectionTitle } from '../components/ui';
 import { KIND_FILTERS, ORDERED_PROJECTS, kindFromKey, rememberFilter } from '../projects';
 
@@ -43,7 +44,7 @@ export default function Home() {
               </div>
             </div>
           )}
-          <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-12">
+          <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
             {HERO.headline[0]} <br /><span className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
           </h1>
           </div>
@@ -68,6 +69,8 @@ export default function Home() {
               )}
             </div>
           </div>
+          {/* 学校与资助方 logo：首屏醒目位置 */}
+          <Affiliations className="mt-10 pt-6 border-t border-zinc-200" />
         </div>
         {!PROFILE.banner && (
           <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
@@ -108,13 +111,6 @@ export default function Home() {
                   <ul className="mt-3 space-y-1">
                     {item.points.map((pt) => (<li key={pt} className="flex gap-3 text-zinc-700"><Check size={16} className="text-emerald-600 shrink-0 mt-1" />{pt}</li>))}
                   </ul>
-                )}
-                {item.logos && item.logos.length > 0 && (
-                  <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
-                    {item.logos.map((lg) => (
-                      <img key={lg.src} src={lg.src} alt={lg.alt} loading="lazy" className={`${lg.large ? 'h-12 md:h-14' : 'h-9 md:h-11'} w-auto`} />
-                    ))}
-                  </div>
                 )}
               </div>
             ))}
