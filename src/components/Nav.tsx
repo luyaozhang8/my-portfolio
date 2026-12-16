@@ -61,18 +61,18 @@ export default function Nav() {
     <>
       <nav className="fixed top-0 w-full z-50 py-5 md:py-6 px-6 md:px-12 flex justify-between items-center text-zinc-900 bg-zinc-50/85 backdrop-blur-md border-b border-zinc-200/70">
         <Link to="/" className="text-xl font-bold tracking-[0.2em]">LY.ZHANG</Link>
-        <div className="hidden md:flex items-center gap-8 lg:gap-10 text-[10px] font-bold tracking-[0.3em] uppercase">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-10 text-[10px] font-bold tracking-[0.2em] xl:tracking-[0.3em] uppercase whitespace-nowrap">
           {NAV.map((item) => (
             <Link key={item.key} to={{ pathname: '/', hash: item.hash }} className="hover:text-emerald-600">{t.nav[item.key]}</Link>
           ))}
           {PROFILE.cvUrl && (
             <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="border border-zinc-900 px-3 py-1.5 hover:bg-zinc-900 hover:text-white transition-colors">{t.nav.cv}</a>
           )}
-          <LangSwitch className="tracking-[0.1em] -mr-2" />
+          <LangSwitch className="tracking-[0.1em] -mr-2 shrink-0" />
         </div>
-        {/* 手机：语言切换直接放在顶栏，不用打开菜单 */}
-        <div className="md:hidden flex items-center gap-2">
-          <LangSwitch className="text-[11px] font-bold tracking-wider" />
+        {/* 手机和平板：语言切换直接放在顶栏，不用打开菜单 */}
+        <div className="lg:hidden flex items-center gap-2">
+          <LangSwitch className="text-[11px] font-bold tracking-wider whitespace-nowrap" />
           <button className="p-2 -mr-2" aria-label={t.nav.openMenu} aria-expanded={open} onClick={() => setOpen(true)}>
             <Menu size={26} />
           </button>
@@ -80,7 +80,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="fixed inset-0 z-[60] bg-zinc-900 text-white flex flex-col px-6 py-6 md:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[60] bg-zinc-900 text-white flex flex-col px-6 py-6 lg:hidden" role="dialog" aria-modal="true">
           <div className="flex justify-between items-center">
             <span className="text-xl font-bold tracking-[0.2em]">LY.ZHANG</span>
             <button className="p-2 -mr-2" aria-label={t.nav.closeMenu} onClick={() => setOpen(false)}><X size={26} /></button>

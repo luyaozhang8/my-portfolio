@@ -30,16 +30,16 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal">
-          {/* 开头：圆形头像 + 名字 */}
-          <div className="flex items-center gap-5 md:gap-6 mb-8">
+          {/* 名字；手机和平板上圆形头像在名字右边 */}
+          <div className="flex items-center justify-between gap-5 mb-8">
+            <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase leading-relaxed">— {PROFILE.name} · {PROFILE.title}</span>
             {PROFILE.avatar && (
               <img
                 src={PROFILE.avatar}
                 alt={t.photoAlt}
-                className="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover shrink-0 ring-4 ring-white shadow-lg"
+                className="lg:hidden w-24 h-24 md:w-36 md:h-36 rounded-full object-cover shrink-0 ring-4 ring-white shadow-lg"
               />
             )}
-            <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase leading-relaxed">— {PROFILE.name} · {PROFILE.title}</span>
           </div>
           <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
             {HERO.headline[0]} <br /><span lang="en" className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
@@ -68,7 +68,16 @@ export default function Home() {
           {/* 学校与资助方 logo：首屏醒目位置 */}
           <Affiliations className="mt-10 pt-6 border-t border-zinc-200" />
         </div>
-        <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+        {/* 宽屏：大圆形头像放在首屏右侧 */}
+        {PROFILE.avatar ? (
+          <img
+            src={PROFILE.avatar}
+            alt={t.photoAlt}
+            className="hidden lg:block absolute right-24 top-[15%] w-64 h-64 xl:w-80 xl:h-80 2xl:w-96 2xl:h-96 rounded-full object-cover ring-8 ring-white shadow-xl"
+          />
+        ) : (
+          <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+        )}
       </section>
 
       <ProjectsOverview />
