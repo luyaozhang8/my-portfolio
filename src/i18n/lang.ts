@@ -18,7 +18,7 @@ const isLang = (v: unknown): v is Lang => LANGS.some((l) => l.code === v);
 
 /**
  * First language: ?lang=zh in the address (shareable link) → the visitor's last choice
- * → the browser language (Chinese / Polish) → English.
+ * → the browser language (German / Chinese / Polish) → English.
  */
 export function initialLang(): Lang {
   try {
@@ -29,7 +29,7 @@ export function initialLang(): Lang {
   } catch { /* storage may be blocked */ }
   for (const l of navigator.languages ?? [navigator.language]) {
     const p = l.toLowerCase().slice(0, 2);
-    if (p === 'zh' || p === 'pl') return p;
+    if (p === 'zh' || p === 'pl' || p === 'de') return p;
     if (p === 'en') return 'en';
   }
   return 'en';

@@ -5,6 +5,7 @@ import type { Project } from '../types';
 import type { Lang } from './ui';
 import { ZH } from './content.zh';
 import { PL } from './content.pl';
+import { DE } from './content.de';
 
 export type DeepPartial<T> = T extends string | number | boolean
   ? T
@@ -70,4 +71,4 @@ function build(tr: Translation): Content {
   };
 }
 
-export const CONTENT: Record<Lang, Content> = { en: build({}), zh: build(ZH), pl: build(PL) };
+export const CONTENT: Record<Lang, Content> = { en: build({}), de: build(DE), zh: build(ZH), pl: build(PL) };

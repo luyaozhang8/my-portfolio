@@ -1,12 +1,13 @@
 // Fixed interface text (buttons, section titles, form labels) in every language.
 // The portfolio's own content (projects, about, experience…) is in content.ts,
-// with the translations in content.zh.ts and content.pl.ts.
+// with the translations in content.de.ts, content.zh.ts and content.pl.ts.
 import type { ExperienceItem, ProjectKind } from '../types';
 
-export type Lang = 'en' | 'zh' | 'pl';
+export type Lang = 'en' | 'de' | 'zh' | 'pl';
 
 export const LANGS: { code: Lang; short: string; name: string; html: string }[] = [
   { code: 'en', short: 'EN', name: 'English', html: 'en' },
+  { code: 'de', short: 'DE', name: 'Deutsch', html: 'de' },
   { code: 'zh', short: '中文', name: '中文', html: 'zh-CN' },
   { code: 'pl', short: 'PL', name: 'Polski', html: 'pl' },
 ];
@@ -202,4 +203,67 @@ const pl: UI = {
   notFound: { title: 'Nie znaleziono strony', heading: 'Poza mapą.', text: 'Ta strona nie istnieje — być może link się zmienił.', back: 'Wróć na stronę główną' },
 };
 
-export const UI_TEXT: Record<Lang, UI> = { en, zh, pl };
+const de: UI = {
+  language: 'Sprache',
+  nav: { projects: 'Projekte', about: 'Über mich', experience: 'Werdegang', skills: 'Kenntnisse', contact: 'Kontakt', cv: 'CV ↓', openMenu: 'Menü öffnen', closeMenu: 'Menü schließen' },
+  downloadCv: 'CV herunterladen (EN)',
+  viewProjects: 'Projekte ansehen',
+  photoAlt: 'Porträt von Luyao Zhang',
+  projects: {
+    kicker: '01 — Ausgewählte Arbeiten',
+    title: 'Projekte im Überblick.',
+    filterLabel: 'Projekte nach Art filtern',
+    all: 'Alle',
+    count: (n: number) => `${n} ${n === 1 ? 'Projekt' : 'Projekte'}`,
+    hint: 'Klicken Sie auf ein Projekt für die ausführliche Fallstudie.',
+    featured: 'Hervorgehoben',
+  },
+  kinds: { WebGIS: 'WebGIS', 'Earth Observation': 'Erdbeobachtung', 'Full-stack': 'Full-Stack' },
+  about: { kicker: '02 — Über mich', title: ['Hallo,', 'ich bin Luyao.'] },
+  experience: { kicker: '03 — Werdegang', title: ['Erfahrung &', 'Ausbildung.'] },
+  expTypes: { Education: 'Ausbildung', Internship: 'Praktikum', Work: 'Arbeit', Volunteer: 'Ehrenamt' },
+  skills: { kicker: '04 — Werkzeuge', title: 'Kenntnisse.' },
+  project: {
+    all: 'Alle Projekte',
+    tech: 'Technik',
+    contributions: 'Wichtigste Beiträge',
+    previous: 'Vorheriges',
+    next: 'Nächstes',
+    caseStudy: 'Fallstudie',
+    liveSite: 'Live-Seite',
+    code: 'Code',
+    slide: (i: number) => `Folie ${i} anzeigen`,
+    demo: 'Demo',
+    gallery: 'Galerie',
+    openFull: 'Live · im Vollbild öffnen',
+  },
+  affiliationsLink: 'Website des Studiengangs (öffnet in neuem Tab)',
+  contact: {
+    getInTouch: 'Kontakt',
+    slogan: ['KOMPLEXITÄT SICHTBAR MACHEN.', 'RETTUNG STÄRKEN.'],
+    intro: 'Ich suche ein Praktikum in WebGIS oder Geovisualisierung in Europa. Ich freue mich, Ihr Team kennenzulernen — sprechen wir.',
+    email: 'E-Mail',
+    phone: 'Telefon',
+  },
+  form: {
+    aria: 'Nachricht an mich senden',
+    name: 'Name',
+    email: 'E-Mail',
+    message: 'Nachricht',
+    namePh: 'Ihr Name',
+    emailPh: 'Für meine Antwort',
+    messagePh: 'Hallo Luyao, …',
+    noteDirect: 'Ihre Nachricht geht direkt in mein Postfach. Ihre E-Mail-Adresse nutze ich nur für die Antwort.',
+    noteMailto: 'Senden öffnet Ihr E-Mail-Programm mit der fertigen Nachricht.',
+    send: 'Nachricht senden',
+    sending: 'Wird gesendet…',
+    sent: 'Danke — Ihre Nachricht ist unterwegs. Ich antworte bald per E-Mail.',
+    another: 'Weitere Nachricht schreiben',
+    errorBefore: 'Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder ',
+    errorLink: 'schreiben Sie mir direkt',
+    errorAfter: '.',
+  },
+  notFound: { title: 'Seite nicht gefunden', heading: 'Abseits der Karte.', text: 'Diese Seite gibt es nicht — vielleicht hat sich der Link geändert.', back: 'Zur Startseite' },
+};
+
+export const UI_TEXT: Record<Lang, UI> = { en, de, zh, pl };
