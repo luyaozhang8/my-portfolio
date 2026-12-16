@@ -51,6 +51,8 @@ export interface Project {
     liveLabel?: string;
     /** Link to the source code (e.g. a GitHub repository). */
     code?: string;
+    /** Text of the code button; default "Code". */
+    codeLabel?: string;
   };
   /** Optional long-form content for the project's own page. */
   caseStudy?: CaseStudySection[];
@@ -82,6 +84,8 @@ export type ProjectKind = 'WebGIS' | 'Earth Observation' | 'Full-stack';
 export interface ExperienceItem {
   period: string;
   role: string;
+  /** Optional website; the role title becomes a link. */
+  href?: string;
   org: string;
   place?: string;
   type: 'Education' | 'Internship' | 'Work' | 'Volunteer';

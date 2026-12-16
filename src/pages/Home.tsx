@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { ArrowDown, Briefcase, Check, Database, FileText, Globe, Languages, Layout, Map, MapPin, Server, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Briefcase, Check, Database, FileText, Globe, Languages, Layout, Map, MapPin, Server, Terminal } from 'lucide-react';
 import { ABOUT, EXPERIENCE, HERO, PROFILE, SKILLS } from '../content';
 import type { SkillGroup } from '../types';
 import { useReveal, usePageTitle } from '../hooks';
@@ -104,7 +104,13 @@ export default function Home() {
                   <span className="text-xs font-bold tracking-[0.2em] text-zinc-400 uppercase">{item.period}</span>
                   <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${item.type === 'Education' ? 'border-emerald-200 text-emerald-700' : 'border-zinc-300 text-zinc-500'}`}>{item.type}</span>
                 </div>
-                <h3 className="text-2xl font-bold italic mb-1">{item.role}</h3>
+                <h3 className="text-2xl font-bold italic mb-1">
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 transition-colors">
+                      {item.role} <ArrowUpRight size={18} className="inline align-[2px] text-zinc-400" aria-hidden="true" />
+                    </a>
+                  ) : item.role}
+                </h3>
                 <p className="text-sm font-medium text-zinc-500 mb-4">{item.org}{item.place && ` · ${item.place}`}</p>
                 {item.desc && <p className="text-zinc-600 text-lg leading-relaxed max-w-2xl">{item.desc}</p>}
                 {item.points && item.points.length > 0 && (
@@ -184,7 +190,7 @@ function ProjectsOverview() {
 
       <ul key={key ?? 'all'} className="grid md:grid-cols-2 gap-4 md:gap-6 animate-fade-in">
         {shown.map((p) => (
-          <li key={p.slug}><ProjectCard project={p} /></li>
+          <li key={p.slug}><ProjectCard project={p} uniform={!!kind} /></li>
         ))}
       </ul>
     </section>

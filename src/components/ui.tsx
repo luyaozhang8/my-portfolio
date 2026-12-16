@@ -33,7 +33,7 @@ export function ProjectLinks({ project, showCaseStudy = true }: { project: Proje
       )}
       {project.links?.code && (
         <a href={project.links.code} target="_blank" rel="noopener noreferrer" className={`${btn} border border-zinc-300 text-zinc-600 hover:border-zinc-900 hover:text-zinc-900`}>
-          Code <Github size={14} />
+          {project.links.codeLabel ?? 'Code'} <Github size={14} />
         </a>
       )}
     </div>

@@ -8,10 +8,13 @@ import { KIND_DOT, cardCover, cardLine, cardTitle } from '../projects';
  * Phones: horizontal card with a 96 × 96 thumbnail and no tags.
  * Tablet and up: cover on top (16:9). Desktop: small cards turn horizontal so they are shorter.
  */
-export default function ProjectCard({ project: p }: { project: Project }) {
+export default function ProjectCard({ project: p, uniform = false }: { project: Project; uniform?: boolean }) {
   const featured = !!p.featured;
+  // uniform = every card in the grid uses the same vertical layout (used when the grid is filtered,
+  // so a featured card and a small card never sit side by side in different layouts).
+  const vertical = featured || uniform;
   const cover = cardCover(p);
-  const tags = p.tags.slice(0, featured ? 3 : 2);
+  const tags = p.tags.slice(0, vertical ? 3 : 2);
   const live = p.links?.live ? (p.liveBadge ?? 'Live') : '';
 
   return (
@@ -19,10 +22,10 @@ export default function ProjectCard({ project: p }: { project: Project }) {
       to={`/projects/${p.slug}`}
       className="group block h-full bg-white border border-zinc-200 rounded-sm overflow-hidden transition-colors hover:border-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
     >
-      <article className={`flex h-full flex-row md:flex-col ${featured ? '' : 'lg:flex-row'}`}>
+      <article className={`flex h-full flex-row md:flex-col ${vertical ? '' : 'lg:flex-row'}`}>
         <div
           className={`relative shrink-0 overflow-hidden bg-zinc-100 w-24 h-24 m-3 rounded-sm md:m-0 md:rounded-none md:w-full md:h-auto md:aspect-[16/9] ${
-            featured ? '' : 'lg:w-2/5 lg:aspect-auto lg:min-h-[168px]'
+            vertical ? '' : 'lg:w-2/5 lg:aspect-auto lg:min-h-[168px]'
           }`}
         >
           {cover && (
@@ -40,7 +43,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           )}
         </div>
 
-        <div className={`flex flex-col gap-2 min-w-0 py-3 pr-4 md:p-6 ${featured ? '' : 'lg:p-5 lg:justify-center'}`}>
+        <div className={`flex flex-col gap-2 min-w-0 py-3 pr-4 md:p-6 ${vertical ? '' : 'lg:p-5 lg:justify-center'}`}>
           {featured && <span className="md:hidden self-start text-[9px] font-bold tracking-widest uppercase text-emerald-700">Featured</span>}
           {/* 手机上只显示类型和年份；平板以上再加背景（Internship 等） */}
           <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-zinc-500 leading-relaxed">
@@ -53,7 +56,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
               </span>
             )}
           </p>
-          <h3 className={`font-bold italic leading-tight line-clamp-2 flex items-start gap-2 ${featured ? 'text-lg md:text-2xl' : 'text-lg md:text-xl'}`}>
+          <h3 className={`font-bold italic leading-tight line-clamp-2 flex items-start gap-2 ${vertical ? 'text-lg md:text-2xl' : 'text-lg md:text-xl'}`}>
             <span className="group-hover:text-emerald-700 transition-colors">{cardTitle(p)}</span>
             <ArrowRight
               size={18}

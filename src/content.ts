@@ -18,7 +18,7 @@ export const PROFILE = {
   email: "luyao121401@gmail.com",
   github: "luyaozhang8",
   linkedin: "https://www.linkedin.com/in/luyao-zhang-a469053b6",
-  phone: "+43 677 618 23245",
+  phone: "",
   location: "Based in Salzburg, Austria",
   workStatus: "Seeking internship",
   languages: "English (C1), Chinese (native)",
@@ -177,6 +177,8 @@ export const PROJECTS: Project[] = [
     links: {
       live: "https://tommihab.github.io/Hebron-StoryMap/",
       liveLabel: "Group StoryMap",
+      code: "https://github.com/tommihab/Hebron-StoryMap",
+      codeLabel: "StoryMap repo",
     },
     caseStudy: [
       {
@@ -374,8 +376,9 @@ export const PROJECTS: Project[] = [
 ];
 
 // --- University / funder logos: hero of the home page + footer of every page ---
-export const AFFILIATIONS: { label: string; logos: { src: string; alt: string; large?: boolean }[] } = {
+export const AFFILIATIONS: { label: string; href?: string; logos: { src: string; alt: string; large?: boolean }[] } = {
   label: "Copernicus Master in Digital Earth · Erasmus Mundus",
+  href: "https://www.master-cde.eu/",   // clicking the label or the logos opens the programme website
   logos: [
     { src: "/logos/uni-salzburg.webp", alt: "Universität Salzburg" },
     { src: "/logos/palacky-olomouc.webp", alt: "Palacký University Olomouc", large: true },
@@ -388,6 +391,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     period: "Oct 2026 — Sep 2028",
     role: "Copernicus Master in Digital Earth",
+    href: "https://www.master-cde.eu/",
     org: "Erasmus Mundus Joint Master · GeoVIS track",
     place: "Salzburg, Austria & Olomouc, Czechia",
     type: "Education",
