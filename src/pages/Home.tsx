@@ -26,7 +26,17 @@ export default function Home() {
     <>
       {/* ---------- Hero ---------- */}
       <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
+        {PROFILE.avatar && (
+          <img
+            src={PROFILE.avatar}
+            alt={`${PROFILE.name} by a mountain lake`}
+            className="hidden lg:block absolute right-24 top-[22%] w-60 h-60 xl:w-72 xl:h-72 rounded-full object-cover ring-8 ring-white shadow-xl reveal"
+          />
+        )}
         <div className="reveal">
+          {PROFILE.avatar && (
+            <img src={PROFILE.avatar} alt={`${PROFILE.name} by a mountain lake`} className="lg:hidden w-24 h-24 rounded-full object-cover ring-4 ring-white shadow-md mb-6" />
+          )}
           <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— {PROFILE.name} · {PROFILE.title}</span>
           <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-12">
             {HERO.headline[0]} <br /><span className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
@@ -53,7 +63,9 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+        {!PROFILE.avatar && (
+          <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+        )}
       </section>
 
       <ProjectsOverview />
