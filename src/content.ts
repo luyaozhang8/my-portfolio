@@ -29,7 +29,7 @@ export const PROFILE = {
   // Contact form: paste the Web3Forms access key here (get it at web3forms.com with your email).
   // It is meant to be public — it can only deliver messages to your inbox.
   // While it is "", the Send button opens the visitor's email app instead.
-  contactFormKey: "",
+  contactFormKey: "b91a82b8-95c2-4000-910e-b28c59d3369d",
 };
 
 // --- Hero (first screen) ---
