@@ -26,6 +26,10 @@ export const PROFILE = {
   photo: "",                      // e.g. "/photo.jpg" after putting photo.jpg in public/
   banner: "/me-banner.webp",      // faint photo behind the big headline; "" hides it
   siteUrl: "https://portfolioluyao.vercel.app",
+  // Contact form: paste the Web3Forms access key here (get it at web3forms.com with your email).
+  // It is meant to be public — it can only deliver messages to your inbox.
+  // While it is "", the Send button opens the visitor's email app instead.
+  contactFormKey: "",
 };
 
 // --- Hero (first screen) ---

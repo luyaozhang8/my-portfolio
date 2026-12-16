@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { FileText, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../content';
 import Affiliations from './Affiliations';
+import ContactForm from './ContactForm';
 
 interface ContactItem { icon: ReactNode; label: string; text: string; href: string }
 
@@ -28,8 +29,10 @@ export default function Contact() {
       <p className="text-zinc-400 text-xl font-light mb-14 max-w-3xl mx-auto">
         Looking for a WebGIS or geovisualisation internship in Europe. I'd love to hear about your team — let&rsquo;s talk.
       </p>
+      {/* 留言表单：访客直接在页面上发消息 */}
+      <ContactForm />
       {PROFILE.cvUrl && (
-        <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 mb-16 px-8 py-4 bg-white text-zinc-900 text-sm font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-400 transition-colors">
+        <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 mb-16 px-8 py-4 border border-zinc-600 text-zinc-200 text-sm font-bold tracking-widest uppercase rounded-sm hover:bg-white hover:text-zinc-900 transition-colors">
           <FileText size={18} /> Download CV
         </a>
       )}
