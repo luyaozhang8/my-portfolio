@@ -87,6 +87,8 @@ export interface ExperienceItem {
   type: 'Education' | 'Internship' | 'Work' | 'Volunteer';
   desc?: string;
   points?: string[];
+  /** Partner / funder logos shown under the entry */
+  logos?: { src: string; alt: string; large?: boolean }[];
 }
 
 export interface SkillGroup {

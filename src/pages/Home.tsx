@@ -109,6 +109,13 @@ export default function Home() {
                     {item.points.map((pt) => (<li key={pt} className="flex gap-3 text-zinc-700"><Check size={16} className="text-emerald-600 shrink-0 mt-1" />{pt}</li>))}
                   </ul>
                 )}
+                {item.logos && item.logos.length > 0 && (
+                  <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+                    {item.logos.map((lg) => (
+                      <img key={lg.src} src={lg.src} alt={lg.alt} loading="lazy" className={`${lg.large ? 'h-12 md:h-14' : 'h-9 md:h-11'} w-auto`} />
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

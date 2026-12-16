@@ -378,6 +378,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     place: "Salzburg, Austria & Olomouc, Czechia",
     type: "Education",
     desc: "Joint master's in Earth observation, geoinformatics and geovisualisation.",
+    logos: [
+      { src: "/logos/uni-salzburg.webp", alt: "Universität Salzburg" },
+      { src: "/logos/palacky-olomouc.webp", alt: "Palacký University Olomouc", large: true },
+      { src: "/logos/eu-cofunded.webp", alt: "Co-funded by the European Union" },
+    ],
   },
   {
     period: "Oct 2023 — Apr 2024",
