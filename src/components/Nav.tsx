@@ -5,8 +5,8 @@ import { PROFILE } from '../content';
 
 // Section links point at the home page ("/#about"), so they also work from project pages.
 const NAV = [
-  { label: 'About', hash: '#about' },
   { label: 'Projects', hash: '#projects' },
+  { label: 'About', hash: '#about' },
   { label: 'Experience', hash: '#experience' },
   { label: 'Skills', hash: '#skills' },
   { label: 'Contact', hash: '#contact' },

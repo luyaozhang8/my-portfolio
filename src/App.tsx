@@ -41,8 +41,11 @@ function Layout() {
 
 /** New page → scroll to top. Address with #section → scroll to that section. */
 function ScrollManager() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
+  const noScroll = !!(state as { noScroll?: boolean } | null)?.noScroll;
   useEffect(() => {
+    // Changing the project filter keeps the page where it is.
+    if (noScroll) return;
     if (hash) {
       // wait one frame so the new page has rendered
       const id = requestAnimationFrame(() => {
@@ -51,6 +54,6 @@ function ScrollManager() {
       return () => cancelAnimationFrame(id);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, noScroll]);
   return null;
 }

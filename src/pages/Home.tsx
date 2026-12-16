@@ -1,11 +1,12 @@
-import { Fragment, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { type ReactNode } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { ArrowDown, Briefcase, Check, Database, FileText, Globe, Languages, Layout, Map, MapPin, Server, Terminal } from 'lucide-react';
-import { ABOUT, EXPERIENCE, HERO, PROFILE, PROJECTS, SKILLS } from '../content';
+import { ABOUT, EXPERIENCE, HERO, PROFILE, SKILLS } from '../content';
 import type { SkillGroup } from '../types';
 import { useReveal, usePageTitle } from '../hooks';
-import MediaSlider from '../components/MediaSlider';
-import { ProjectLinks, SectionTitle, Tag } from '../components/ui';
+import ProjectCard from '../components/ProjectCard';
+import { SectionTitle } from '../components/ui';
+import { KIND_FILTERS, ORDERED_PROJECTS, kindFromKey, rememberFilter } from '../projects';
 
 const SKILL_ICONS: Record<SkillGroup['icon'], typeof Globe> = {
   globe: Globe, layout: Layout, server: Server, terminal: Terminal, database: Database, map: Map,
@@ -24,7 +25,7 @@ export default function Home() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="min-h-screen flex flex-col justify-center px-6 md:px-24 pt-28 pb-16 max-w-[1920px] mx-auto relative overflow-hidden z-10">
+      <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal">
           <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— {PROFILE.name} · {PROFILE.title}</span>
           <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-12">
@@ -55,11 +56,13 @@ export default function Home() {
         <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
       </section>
 
+      <ProjectsOverview />
+
       {/* ---------- About ---------- */}
       <section id="about" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionTitle kicker="00 — About">Hello, <br />I'm Luyao.</SectionTitle>
+            <SectionTitle kicker="02 — About">Hello, <br />I'm Luyao.</SectionTitle>
             {PROFILE.photo && <img src={PROFILE.photo} alt={PROFILE.name} className="w-56 aspect-[4/5] object-cover rounded-sm shadow-lg reveal" />}
           </div>
           <div className="lg:col-span-7 lg:col-start-6 space-y-6 text-xl text-zinc-600 leading-relaxed font-light reveal">
@@ -68,48 +71,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Projects ---------- */}
-      <section id="projects" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
-        <SectionTitle kicker="01 — Selected Work">Projects.</SectionTitle>
-        <div className="space-y-24">
-          {PROJECTS.map((p, i) => {
-            const flip = i % 2 === 1;
-            return (
-              <Fragment key={p.slug}>
-                {i > 0 && <div className="w-full h-px bg-zinc-200/60" />}
-                <article className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center reveal">
-                  <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}><MediaSlider slides={p.media} title={p.title} /></div>
-                  <div className={`lg:col-span-5 flex flex-col justify-center ${flip ? 'lg:order-1' : ''}`}>
-                    <div className="flex flex-wrap items-center gap-4 mb-5">
-                      <span className="text-4xl font-black text-zinc-300">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-zinc-900 text-white px-2 py-1">{p.label}</span>
-                      <span className="text-xs text-zinc-400">{p.period}</span>
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-bold mb-5 leading-tight italic">
-                      <Link to={`/projects/${p.slug}`} className="hover:text-emerald-700 transition-colors">{p.title}</Link>
-                    </h3>
-                    <p className="text-zinc-600 leading-relaxed mb-5">{p.summary}</p>
-                    {p.highlights.length > 0 && (
-                      <ul className="space-y-2 mb-6">
-                        {p.highlights.map((h) => (
-                          <li key={h} className="flex gap-3 text-sm text-zinc-700"><Check size={16} className="text-emerald-600 shrink-0 mt-0.5" />{h}</li>
-                        ))}
-                      </ul>
-                    )}
-                    <div className="flex flex-wrap gap-2 mb-6">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-                    <ProjectLinks project={p} />
-                  </div>
-                </article>
-              </Fragment>
-            );
-          })}
-        </div>
-      </section>
-
       {/* ---------- Experience & Education ---------- */}
       <section id="experience" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionTitle kicker="02 — Background">Experience & <br />Education.</SectionTitle></div>
+          <div className="lg:col-span-4"><SectionTitle kicker="03 — Background">Experience & <br />Education.</SectionTitle></div>
           <div className="lg:col-span-8 space-y-14 reveal">
             {EXPERIENCE.map((item) => (
               <div key={item.role} className="relative pl-8 border-l border-zinc-200 hover:border-zinc-900 transition-colors duration-500">
@@ -135,7 +100,7 @@ export default function Home() {
       {/* ---------- Skills ---------- */}
       <section id="skills" className="py-24 bg-zinc-100 px-6 md:px-24 relative z-10 border-y border-zinc-200 scroll-mt-20">
         <div className="max-w-[1800px] mx-auto">
-          <SectionTitle kicker="03 — Toolkit">Skills.</SectionTitle>
+          <SectionTitle kicker="04 — Toolkit">Skills.</SectionTitle>
           <div className="grid sm:grid-cols-2 gap-6 reveal">
             {SKILLS.map((group) => {
               const Icon = SKILL_ICONS[group.icon] ?? Globe;
@@ -153,5 +118,54 @@ export default function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+/** "Projects at a glance": every project as a compact card, with optional filtering by kind (?kind=eo). */
+function ProjectsOverview() {
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const key = params.get('kind');
+  const kind = kindFromKey(key);
+  const shown = kind ? ORDERED_PROJECTS.filter((p) => p.kind === kind) : ORDERED_PROJECTS;
+
+  const choose = (next: string | null) => {
+    rememberFilter(next);
+    navigate({ pathname: '/', search: next ? `?kind=${next}` : '', hash: location.hash || '#projects' }, { replace: true, state: { noScroll: true } });
+  };
+
+  const btn = (active: boolean) =>
+    `px-3 py-1.5 text-[10px] font-bold tracking-widest uppercase rounded-full border transition-colors ${
+      active ? 'bg-zinc-900 border-zinc-900 text-white' : 'border-zinc-300 text-zinc-600 hover:border-zinc-900 hover:text-zinc-900'
+    }`;
+
+  return (
+    <section id="projects" className="pt-6 pb-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span className="text-[10px] font-bold tracking-[0.4em] text-zinc-400 block mb-2 uppercase italic">01 — Selected Work</span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">Projects at a glance.</h2>
+        </div>
+        <div className="flex flex-col gap-2 lg:items-end">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by kind">
+            <button type="button" className={btn(!kind)} aria-pressed={!kind} onClick={() => choose(null)}>All</button>
+            {KIND_FILTERS.map((f) => (
+              <button key={f.key} type="button" className={btn(kind === f.kind)} aria-pressed={kind === f.kind} onClick={() => choose(f.key)}>{f.label}</button>
+            ))}
+          </div>
+          <p className="text-xs text-zinc-500">
+            <span aria-live="polite">{shown.length} {shown.length === 1 ? 'project' : 'projects'}</span>
+            <span className="italic"> · Click a project for the full case study.</span>
+          </p>
+        </div>
+      </div>
+
+      <ul key={key ?? 'all'} className="grid md:grid-cols-2 gap-4 md:gap-6 animate-fade-in">
+        {shown.map((p) => (
+          <li key={p.slug}><ProjectCard project={p} /></li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { PROJECTS } from '../content';
+import { ORDERED_PROJECTS, metaLine, recallFilter } from '../projects';
 import { usePageTitle, useReveal } from '../hooks';
 import MediaSlider from '../components/MediaSlider';
 import { ProjectLinks, Tag } from '../components/ui';
@@ -59,8 +59,10 @@ function TeamDiagram({ themes, focus, linked }: { themes: string[]; focus: strin
 /** The page at /projects/<slug>. Everything on it comes from the project's entry in content.ts. */
 export default function ProjectPage() {
   const { slug } = useParams();
+  const PROJECTS = ORDERED_PROJECTS;
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   const project = PROJECTS[index];
+  const filter = recallFilter();
 
   usePageTitle(project?.title);
   useReveal(slug);
@@ -72,7 +74,7 @@ export default function ProjectPage() {
 
   return (
     <article className="relative z-10 pt-32 md:pt-40 pb-24 px-6 md:px-24 max-w-[1400px] mx-auto">
-      <Link to={{ pathname: '/', hash: '#projects' }} className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-500 hover:text-zinc-900 mb-12">
+      <Link to={{ pathname: '/', search: filter ? `?kind=${filter}` : '', hash: '#projects' }} className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-500 hover:text-zinc-900 mb-12">
         <ArrowLeft size={14} /> All projects
       </Link>
 
@@ -82,6 +84,9 @@ export default function ProjectPage() {
           <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-zinc-900 text-white px-2 py-1">{project.label}</span>
           <span className="text-sm text-zinc-500">{project.period}</span>
         </div>
+        {metaLine(project, true) && (
+          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-500 -mt-3 mb-6">{metaLine(project, true)}</p>
+        )}
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter leading-[1.05] italic max-w-5xl mb-8">{project.title}</h1>
         <p className="text-xl md:text-2xl text-zinc-600 font-light leading-relaxed max-w-3xl mb-8">{project.summary}</p>
         <ProjectLinks project={project} showCaseStudy={false} />

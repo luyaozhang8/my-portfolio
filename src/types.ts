@@ -54,7 +54,30 @@ export interface Project {
   };
   /** Optional long-form content for the project's own page. */
   caseStudy?: CaseStudySection[];
+
+  // --- Card in "Projects at a glance" (all optional) ---
+  /** Card title, at most 40 characters. Default: title. */
+  shortTitle?: string;
+  /** One-line result on the card, at most 120 characters. Default: first sentence of summary. */
+  oneLiner?: string;
+  /** Card cover image (WebP, ≤ 150 KB). Default: first image in media. */
+  cover?: string;
+  kind?: ProjectKind;
+  /** e.g. "2026" or "2023–24". */
+  year?: string;
+  /** e.g. "Personal project", "Internship", "Hackathon · team". */
+  context?: string;
+  /** Role tag on the cover, e.g. "Solo" or "My part of a team". */
+  role?: string;
+  /** Text of the green "live" marker on the card when links.live is set. Default: "Live". */
+  liveBadge?: string;
+  /** true = large card in the first row. */
+  featured?: boolean;
+  /** Sort order, smaller first. */
+  order?: number;
 }
+
+export type ProjectKind = 'WebGIS' | 'Earth Observation' | 'Full-stack';
 
 export interface ExperienceItem {
   period: string;

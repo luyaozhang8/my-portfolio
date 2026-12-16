@@ -44,7 +44,10 @@ export const ABOUT = {
 };
 
 // --- Projects ---
-// Each project gets a card on the home page AND its own page at /projects/<slug>.
+// Each project gets a card in "Projects at a glance" on the home page AND its own page at /projects/<slug>.
+//
+// Card fields — order, featured (large card), kind ("WebGIS" | "Earth Observation" | "Full-stack"),
+// year, context, role, shortTitle (≤ 40 characters), oneLiner (≤ 120 characters), cover, liveBadge.
 //
 // media — what is shown in the big preview box (several = a slideshow):
 //   { type: "image", src: "/images/projects/xxx.webp" }   ← files in public/images/projects/
@@ -66,35 +69,83 @@ export const ABOUT = {
 export const PROJECTS: Project[] = [
   {
     slug: "xinjiang-fault-db",
-    label: "WebGIS Engineering",
+    order: 1,
+    featured: true,
+    kind: "WebGIS",
+    year: "2023–24 · demo 2026",
+    context: "Internship",
+    role: "Frontend developer",
+    shortTitle: "Urban Active Fault DB",
+    oneLiner: "Built in my internship (7 modules, 32% faster map loading); later adapted to open data as a live demo.",
+    cover: "/images/projects/cover-fault-db.webp",
+    liveBadge: "Live demo",
+    label: "WebGIS Engineering · Internship",
     title: "Xinjiang Urban Active Fault Detection & Seismic Hazard Assessment DB",
-    period: "Dec 2023 – Apr 2024",
-    summary: "A WebGIS platform for managing active-fault detection, risk census, drilling, thematic mapping and ground-motion parameters across Xinjiang's cities.",
+    period: "Dec 2023 – Apr 2024 · open-data demo 2026",
+    summary: "A WebGIS platform for managing active-fault detection, risk census, drilling, thematic mapping and ground-motion parameters across Xinjiang's cities, built during my internship (video). Because it runs on client data, I later adapted it to open European data so it can be shown publicly, and optimised and extended it (live demo).",
     highlights: [
       "Built 20+ pages across the map view and 7 business modules",
       "Sped up OpenLayers map loading by 32%",
       "Wrapped shared components and utilities to cut duplicated code",
       "Cross-browser testing on Chrome, Firefox and Edge",
-      "Live demo: the same system with the client data swapped for open European data, in English, German and Chinese, so it can be shown publicly",
-      "Added to the demo: a step-by-step workflow from site check and fault-activity ranking to an earthquake scenario, a 12-hour action checklist and print-ready 300 dpi maps",
-      "Scenario intensity from the Allen et al. (2012) equation, checked against OpenQuake reference values; affected population from the JRC GHS-POP grid",
-      "Compared the predicted intensities with 2,323 EMSC felt reports from the 2016 Norcia M6.5 earthquake",
-      "Connected the demo to the EMSC real-time feed: new earthquakes appear within minutes and open as scenarios in one click, with no backend",
-      "Wrote a trilingual user guide inside the demo that can be saved as PDF",
+      "Open-data demo: replaced the client data with open European data and added site checks, fault-activity ranking, earthquake scenarios and print-ready maps, in English, German and Chinese",
     ],
     tags: ["Vue.js", "OpenLayers", "GeoServer"],
-    meta: [["Type", "Enterprise WebGIS"], ["Role", "Frontend Developer"]],
+    meta: [["Type", "Enterprise WebGIS · Internship"], ["Role", "Frontend Developer"]],
     media: [
-      { type: "embed", src: "https://active-fault-explorer-demo.vercel.app", title: "Live demo (open-data version)" },
       { type: "youtube", id: "MPdzTuXMIe0" },
+      { type: "embed", src: "https://active-fault-explorer-demo.vercel.app", title: "Open-data demo (live)" },
     ],
     links: {
       live: "https://active-fault-explorer-demo.vercel.app",
+      liveLabel: "Live demo",
       code: "https://github.com/luyaozhang8/active-fault-explorer-demo",
     },
+    caseStudy: [
+      {
+        heading: "The internship project",
+        paragraphs: [
+          "At GeoQuater Digital Earth I worked on the frontend of this platform for urban active-fault detection and seismic hazard assessment in Xinjiang, built with Vue.js, OpenLayers and GeoServer. The video above shows the original system.",
+        ],
+        bullets: [
+          "Built 20+ pages across the map view and 7 business modules",
+          "Sped up OpenLayers map loading by 32%",
+          "Wrapped shared components and utilities to cut duplicated code",
+          "Cross-browser testing on Chrome, Firefox and Edge",
+        ],
+      },
+      {
+        heading: "Open-data demo",
+        paragraphs: [
+          "The original system runs on client data and cannot be made public. I adapted it to open European data — EFSM20, NOAFaults and QAFI faults and the EMSC earthquake catalogue — so it can be shown and used by anyone, and then optimised and extended it.",
+        ],
+        bullets: [
+          "**Site check**: distance to the nearest active fault and earthquakes nearby, for any address or map click",
+          "**Fault activity**: faults ranked by nearby earthquakes since 1998, with a yearly time series",
+          "**Earthquake scenarios**: intensity estimates from the Allen et al. (2012) equation, a 12-hour action checklist and print-ready maps",
+          "**Real-time and multilingual**: recent EMSC earthquakes, and an interface in English, German and Chinese",
+        ],
+        link: { href: "https://active-fault-explorer-demo.vercel.app", label: "Open the live demo" },
+      },
+      {
+        heading: "Limitations",
+        paragraphs: [
+          "The demo is based on public data and is no substitute for a professional site-specific seismic hazard assessment or official emergency information.",
+        ],
+      },
+    ],
   },
   {
     slug: "al-fawwar-built-up-change",
+    order: 2,
+    featured: true,
+    kind: "Earth Observation",
+    year: "2026",
+    context: "Hackathon · team",
+    role: "My part of a team",
+    shortTitle: "Al-Fawwar Camp, Zoomed In",
+    oneLiner: "1 m change detection: the camp core grew +1% while its population rose +10% — it is getting denser.",
+    cover: "/images/projects/cover-alfawwar.webp",
     label: "Earth Observation · Humanitarian",
     title: "A Changing Landscape in Hebron — Zooming in on Al-Fawwar Camp",
     period: "Nov 2026",
@@ -266,6 +317,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "seismic-test-site",
+    order: 3,
+    kind: "WebGIS",
+    year: "2023–24",
+    context: "Internship",
+    role: "Frontend developer",
+    shortTitle: "Seismic Test Site Field System",
+    oneLiner: "Role-based access for 3 user roles and task workflows on top of map layers.",
+    cover: "/images/projects/cover-test-site.webp",
     label: "System Architecture",
     title: "China Seismic Test Site — On-site Work Management System",
     period: "Nov 2023 – Mar 2024",
@@ -286,17 +345,25 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "etas-aftershock",
-    label: "Full-Stack & Viz",
+    order: 4,
+    kind: "Full-stack",
+    year: "2023–24",
+    context: "Bachelor thesis",
+    role: "Full-stack developer",
+    shortTitle: "ETAS Aftershock Prediction",
+    oneLiner: "Aftershock probability maps from 8,000+ records; marker loading 64% faster.",
+    cover: "/images/projects/cover-etas.webp",
+    label: "Bachelor Thesis · Full-Stack",
     title: "ETAS-based Aftershock Prediction System",
     period: "Sep 2023 – May 2024",
-    summary: "A full-stack system that applies the ETAS model to historical earthquake data and maps the spatial probability of aftershocks.",
+    summary: "My bachelor thesis: a full-stack system that applies the ETAS model to historical earthquake data and maps the spatial probability of aftershocks.",
     highlights: [
       "REST API in Spring Boot handling 8,000+ seismic records",
       "Lazy-loaded map markers: 64% faster response",
       "Python crawler and pandas/NumPy pipeline for CENC earthquake data",
     ],
     tags: ["Vue.js", "Baidu Maps API", "Spring Boot", "Java", "Python", "SQL"],
-    meta: [["Type", "Full-Stack System"], ["Role", "Full-Stack Developer"]],
+    meta: [["Type", "Bachelor thesis · Full-stack system"], ["Role", "Full-Stack Developer"]],
     media: [{ type: "image", src: "/images/projects/etas-prediction-result.webp", alt: "Aftershock probability map" }],
   },
 ];
@@ -329,6 +396,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     points: [
       "Average 90/100 · Top 5% in major",
       "President's Scholarship (2021) · First-Class Scholarship (2022, 2023)",
+      "Thesis: ETAS-based aftershock prediction system (full-stack, Vue.js + Spring Boot)",
     ],
   },
 ];
