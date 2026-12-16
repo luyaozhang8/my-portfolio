@@ -79,6 +79,8 @@ export const PROJECTS: Project[] = [
       "Added to the demo: a step-by-step workflow from site check and fault-activity ranking to an earthquake scenario, a 12-hour action checklist and print-ready 300 dpi maps",
       "Scenario intensity from the Allen et al. (2012) equation, checked against OpenQuake reference values; affected population from the JRC GHS-POP grid",
       "Compared the predicted intensities with 2,323 EMSC felt reports from the 2016 Norcia M6.5 earthquake",
+      "Connected the demo to the EMSC real-time feed: new earthquakes appear within minutes and open as scenarios in one click, with no backend",
+      "Wrote a trilingual user guide inside the demo that can be saved as PDF",
     ],
     tags: ["Vue.js", "OpenLayers", "GeoServer"],
     meta: [["Type", "Enterprise WebGIS"], ["Role", "Frontend Developer"]],
