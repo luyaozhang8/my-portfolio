@@ -26,19 +26,24 @@ export default function Affiliations({ className = '', size = 'md' }: { classNam
     </>
   );
 
-  const layout = `flex flex-col md:flex-row md:items-center gap-4 md:gap-10 ${className}`;
+  // className (spacing, top border) goes on a full-width wrapper; the link itself only covers the label and logos.
+  const layout = 'flex flex-col md:flex-row md:items-center gap-4 md:gap-10';
 
-  return AFFILIATIONS.href ? (
-    <a
-      href={AFFILIATIONS.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${AFFILIATIONS.label} — ${t.affiliationsLink}`}
-      className={`group w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 ${layout}`}
-    >
-      {content}
-    </a>
-  ) : (
-    <div className={layout}>{content}</div>
+  return (
+    <div className={className}>
+      {AFFILIATIONS.href ? (
+        <a
+          href={AFFILIATIONS.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${AFFILIATIONS.label} — ${t.affiliationsLink}`}
+          className={`group w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 ${layout}`}
+        >
+          {content}
+        </a>
+      ) : (
+        <div className={layout}>{content}</div>
+      )}
+    </div>
   );
 }
