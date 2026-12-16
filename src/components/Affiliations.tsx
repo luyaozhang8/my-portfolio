@@ -1,11 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
-import { AFFILIATIONS } from '../content';
+import { useLang } from '../i18n/lang';
 
 /**
  * University and funder logos (Copernicus Master). Shown in the hero and in the footer of every page.
  * If AFFILIATIONS.href is set, the label and the logos link to the programme website.
  */
 export default function Affiliations({ className = '', size = 'md' }: { className?: string; size?: 'md' | 'sm' }) {
+  const { t, c } = useLang();
+  const { AFFILIATIONS } = c;
   if (!AFFILIATIONS.logos.length) return null;
   const h = (large?: boolean) =>
     size === 'sm' ? (large ? 'h-10 md:h-12' : 'h-8 md:h-9') : (large ? 'h-11 md:h-14' : 'h-8 md:h-11');
@@ -31,7 +33,7 @@ export default function Affiliations({ className = '', size = 'md' }: { classNam
       href={AFFILIATIONS.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${AFFILIATIONS.label} — programme website (opens in a new tab)`}
+      aria-label={`${AFFILIATIONS.label} — ${t.affiliationsLink}`}
       className={`group w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600 ${layout}`}
     >
       {content}

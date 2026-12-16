@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import type { Project } from '../types';
 import { KIND_DOT, cardCover, cardLine, cardTitle } from '../projects';
+import { useLang } from '../i18n/lang';
 
 /**
  * One card in "Projects at a glance". The whole card is one link to /projects/<slug>.
@@ -9,13 +10,14 @@ import { KIND_DOT, cardCover, cardLine, cardTitle } from '../projects';
  * Tablet and up: cover on top (16:9). Desktop: small cards turn horizontal so they are shorter.
  */
 export default function ProjectCard({ project: p, uniform = false }: { project: Project; uniform?: boolean }) {
+  const { t } = useLang();
   const featured = !!p.featured;
   // uniform = every card in the grid uses the same vertical layout (used when the grid is filtered,
   // so a featured card and a small card never sit side by side in different layouts).
   const vertical = featured || uniform;
   const cover = cardCover(p);
   const tags = p.tags.slice(0, vertical ? 3 : 2);
-  const live = p.links?.live ? (p.liveBadge ?? 'Live') : '';
+  const live = p.links?.live ? (p.liveBadge ?? t.project.liveSite) : '';
 
   return (
     <Link
@@ -44,11 +46,11 @@ export default function ProjectCard({ project: p, uniform = false }: { project: 
         </div>
 
         <div className={`flex flex-col gap-2 min-w-0 py-3 pr-4 md:p-6 ${vertical ? '' : 'lg:p-5 lg:justify-center'}`}>
-          {featured && <span className="md:hidden self-start text-[9px] font-bold tracking-widest uppercase text-emerald-700">Featured</span>}
+          {featured && <span className="md:hidden self-start text-[9px] font-bold tracking-widest uppercase text-emerald-700">{t.projects.featured}</span>}
           {/* 手机上只显示类型和年份；平板以上再加背景（Internship 等） */}
           <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-zinc-500 leading-relaxed">
             {p.kind && <span className={`inline-block w-2 h-2 rounded-full mr-2 align-[1px] ${KIND_DOT[p.kind]}`} aria-hidden="true" />}
-            {[p.kind, p.year].filter(Boolean).join(' · ')}
+            {[p.kind && t.kinds[p.kind], p.year].filter(Boolean).join(' · ')}
             {p.context && <span className="hidden md:inline"> · {p.context}</span>}
             {live && (
               <span className="text-emerald-700 whitespace-nowrap">

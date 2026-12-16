@@ -1,20 +1,22 @@
 import { type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { ArrowDown, ArrowUpRight, Briefcase, Check, Database, FileText, Globe, Languages, Layout, Map, MapPin, Server, Terminal } from 'lucide-react';
-import { ABOUT, EXPERIENCE, HERO, PROFILE, SKILLS } from '../content';
 import type { SkillGroup } from '../types';
 import { useReveal, usePageTitle } from '../hooks';
 import ProjectCard from '../components/ProjectCard';
 import Affiliations from '../components/Affiliations';
 import { SectionTitle } from '../components/ui';
-import { KIND_FILTERS, ORDERED_PROJECTS, kindFromKey, rememberFilter } from '../projects';
+import { KIND_FILTERS, kindFromKey, rememberFilter } from '../projects';
+import { useLang } from '../i18n/lang';
 
 const SKILL_ICONS: Record<SkillGroup['icon'], typeof Globe> = {
   globe: Globe, layout: Layout, server: Server, terminal: Terminal, database: Database, map: Map,
 };
 
 export default function Home() {
-  useReveal('home');
+  const { t, c, lang } = useLang();
+  const { ABOUT, EXPERIENCE, HERO, PROFILE, SKILLS } = c;
+  useReveal(`home-${lang}`);
   usePageTitle();
 
   const facts = [
@@ -28,26 +30,20 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal">
-          <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— {PROFILE.name} · {PROFILE.title}</span>
-          <div className="relative">
-          {PROFILE.banner && (
-            <div
-              className="absolute left-1/2 -translate-x-1/2 w-screen -top-14 -bottom-4 md:-top-20 md:-bottom-2 -z-10 overflow-hidden pointer-events-none"
-              style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent)' }}
-              aria-hidden="true"
-            >
-              {/* 宽屏只铺右边约 70%，左缘渐隐，人物落在大字右侧；手机铺满、更淡 */}
-              <div
-                className="absolute inset-y-0 right-0 w-full lg:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,#000_35%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent,#000_35%)]"
-              >
-                <img src={PROFILE.banner} alt="" className="w-full h-full object-cover object-[50%_55%] opacity-20 lg:opacity-35" />
-              </div>
-            </div>
-          )}
-          <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
-            {HERO.headline[0]} <br /><span className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
-          </h1>
+          {/* 开头：圆形头像 + 名字 */}
+          <div className="flex items-center gap-5 md:gap-6 mb-8">
+            {PROFILE.avatar && (
+              <img
+                src={PROFILE.avatar}
+                alt={t.photoAlt}
+                className="w-20 h-20 md:w-28 md:h-28 rounded-full object-cover shrink-0 ring-4 ring-white shadow-lg"
+              />
+            )}
+            <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase leading-relaxed">— {PROFILE.name} · {PROFILE.title}</span>
           </div>
+          <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
+            {HERO.headline[0]} <br /><span lang="en" className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
+          </h1>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
             <div className="max-w-2xl">
               <p className="text-2xl text-zinc-700 font-light leading-relaxed">{HERO.tagline}</p>
@@ -60,11 +56,11 @@ export default function Home() {
             </div>
             <div className="flex flex-col sm:flex-row gap-4 shrink-0">
               <Link to={{ hash: '#projects' }} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-zinc-900 text-white text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-600 transition-colors">
-                View Projects <ArrowDown size={16} />
+                {t.viewProjects} <ArrowDown size={16} />
               </Link>
               {PROFILE.cvUrl && (
                 <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-zinc-900 text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-zinc-900 hover:text-white transition-colors">
-                  Download CV <FileText size={16} />
+                  {t.downloadCv} <FileText size={16} />
                 </a>
               )}
             </div>
@@ -72,9 +68,7 @@ export default function Home() {
           {/* 学校与资助方 logo：首屏醒目位置 */}
           <Affiliations className="mt-10 pt-6 border-t border-zinc-200" />
         </div>
-        {!PROFILE.banner && (
-          <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
-        )}
+        <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
       </section>
 
       <ProjectsOverview />
@@ -83,8 +77,7 @@ export default function Home() {
       <section id="about" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionTitle kicker="02 — About">Hello, <br />I'm Luyao.</SectionTitle>
-            {PROFILE.photo && <img src={PROFILE.photo} alt={PROFILE.name} className="w-56 aspect-[4/5] object-cover rounded-sm shadow-lg reveal" />}
+            <SectionTitle kicker={t.about.kicker}>{t.about.title[0]} <br />{t.about.title[1]}</SectionTitle>
           </div>
           <div className="lg:col-span-7 lg:col-start-6 space-y-6 text-xl text-zinc-600 leading-relaxed font-light reveal">
             {ABOUT.paragraphs.map((p) => <p key={p}>{p}</p>)}
@@ -95,14 +88,14 @@ export default function Home() {
       {/* ---------- Experience & Education ---------- */}
       <section id="experience" className="py-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-4"><SectionTitle kicker="03 — Background">Experience & <br />Education.</SectionTitle></div>
+          <div className="lg:col-span-4"><SectionTitle kicker={t.experience.kicker}>{t.experience.title[0]} <br />{t.experience.title[1]}</SectionTitle></div>
           <div className="lg:col-span-8 space-y-14 reveal">
             {EXPERIENCE.map((item) => (
-              <div key={item.role} className="relative pl-8 border-l border-zinc-200 hover:border-zinc-900 transition-colors duration-500">
+              <div key={item.period} className="relative pl-8 border-l border-zinc-200 hover:border-zinc-900 transition-colors duration-500">
                 <div className="absolute left-[-5px] top-0 w-2.5 h-2.5 bg-zinc-900 rounded-full ring-4 ring-zinc-50" />
                 <div className="flex flex-wrap items-center gap-3 mb-2">
                   <span className="text-xs font-bold tracking-[0.2em] text-zinc-400 uppercase">{item.period}</span>
-                  <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${item.type === 'Education' ? 'border-emerald-200 text-emerald-700' : 'border-zinc-300 text-zinc-500'}`}>{item.type}</span>
+                  <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${item.type === 'Education' ? 'border-emerald-200 text-emerald-700' : 'border-zinc-300 text-zinc-500'}`}>{t.expTypes[item.type]}</span>
                 </div>
                 <h3 className="text-2xl font-bold italic mb-1">
                   {item.href ? (
@@ -127,12 +120,12 @@ export default function Home() {
       {/* ---------- Skills ---------- */}
       <section id="skills" className="py-24 bg-zinc-100 px-6 md:px-24 relative z-10 border-y border-zinc-200 scroll-mt-20">
         <div className="max-w-[1800px] mx-auto">
-          <SectionTitle kicker="04 — Toolkit">Skills.</SectionTitle>
+          <SectionTitle kicker={t.skills.kicker}>{t.skills.title}</SectionTitle>
           <div className="grid sm:grid-cols-2 gap-6 reveal">
             {SKILLS.map((group) => {
               const Icon = SKILL_ICONS[group.icon] ?? Globe;
               return (
-                <div key={group.title} className="group p-8 md:p-10 bg-white border border-zinc-200 rounded-sm transition-all duration-300 hover:border-zinc-400 hover:shadow-lg">
+                <div key={group.icon + group.title} className="group p-8 md:p-10 bg-white border border-zinc-200 rounded-sm transition-all duration-300 hover:border-zinc-400 hover:shadow-lg">
                   <div className="w-12 h-12 mb-6 flex items-center justify-center bg-zinc-100 text-zinc-900 rounded-sm group-hover:bg-zinc-900 group-hover:text-white transition-colors"><Icon /></div>
                   <h3 className="font-bold tracking-tight text-2xl italic mb-4">{group.title}</h3>
                   <div className="flex flex-wrap gap-2">
@@ -150,6 +143,8 @@ export default function Home() {
 
 /** "Projects at a glance": every project as a compact card, with optional filtering by kind (?kind=eo). */
 function ProjectsOverview() {
+  const { t, c } = useLang();
+  const ORDERED_PROJECTS = c.PROJECTS;
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -171,19 +166,19 @@ function ProjectsOverview() {
     <section id="projects" className="pt-6 pb-24 px-6 md:px-24 max-w-[1920px] mx-auto relative z-10 scroll-mt-20">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
-          <span className="text-[10px] font-bold tracking-[0.4em] text-zinc-400 block mb-2 uppercase italic">01 — Selected Work</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">Projects at a glance.</h2>
+          <span className="text-[10px] font-bold tracking-[0.4em] text-zinc-400 block mb-2 uppercase italic">{t.projects.kicker}</span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">{t.projects.title}</h2>
         </div>
         <div className="flex flex-col gap-2 lg:items-end">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by kind">
-            <button type="button" className={btn(!kind)} aria-pressed={!kind} onClick={() => choose(null)}>All</button>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t.projects.filterLabel}>
+            <button type="button" className={btn(!kind)} aria-pressed={!kind} onClick={() => choose(null)}>{t.projects.all}</button>
             {KIND_FILTERS.map((f) => (
-              <button key={f.key} type="button" className={btn(kind === f.kind)} aria-pressed={kind === f.kind} onClick={() => choose(f.key)}>{f.label}</button>
+              <button key={f.key} type="button" className={btn(kind === f.kind)} aria-pressed={kind === f.kind} onClick={() => choose(f.key)}>{t.kinds[f.kind]}</button>
             ))}
           </div>
           <p className="text-xs text-zinc-500">
-            <span aria-live="polite">{shown.length} {shown.length === 1 ? 'project' : 'projects'}</span>
-            <span className="italic"> · Click a project for the full case study.</span>
+            <span aria-live="polite">{t.projects.count(shown.length)}</span>
+            <span className="italic"> · {t.projects.hint}</span>
           </p>
         </div>
       </div>

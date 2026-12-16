@@ -23,8 +23,7 @@ export const PROFILE = {
   workStatus: "Seeking internship",
   languages: "English (C1), Chinese (native)",
   cvUrl: "/Luyao_Zhang_CV.pdf",   // the PDF lives in public/ — write the path WITHOUT "public"
-  photo: "",                      // e.g. "/photo.jpg" after putting photo.jpg in public/
-  banner: "/me-banner.webp",      // faint photo behind the big headline; "" hides it
+  avatar: "/avatar.webp",         // round photo at the start of the home page; "" hides it
   siteUrl: "https://portfolioluyao.vercel.app",
   // Contact form: paste the Web3Forms access key here (get it at web3forms.com with your email).
   // It is meant to be public — it can only deliver messages to your inbox.

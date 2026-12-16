@@ -1,18 +1,12 @@
-// Helpers for the project cards: sort order, filters and card fallbacks.
-import { PROJECTS } from './content';
+// Helpers for the project cards: filters and card fallbacks.
+// (The sorted, translated project list comes from useLang().c.PROJECTS.)
 import type { Project, ProjectKind } from './types';
 
-/** Projects sorted by `order` (smaller first); projects without order keep their place at the end. */
-export const ORDERED_PROJECTS: Project[] = PROJECTS
-  .map((p, i) => ({ p, i }))
-  .sort((a, b) => (a.p.order ?? 1000 + a.i) - (b.p.order ?? 1000 + b.i))
-  .map(({ p }) => p);
-
-/** Filter buttons; `key` is what appears in the address (/?kind=eo#projects). */
-export const KIND_FILTERS: { key: string; label: string; kind: ProjectKind }[] = [
-  { key: 'webgis', label: 'WebGIS', kind: 'WebGIS' },
-  { key: 'eo', label: 'Earth Observation', kind: 'Earth Observation' },
-  { key: 'fullstack', label: 'Full-stack', kind: 'Full-stack' },
+/** Filter buttons; `key` is what appears in the address (/?kind=eo#projects). Labels are in i18n/ui.ts. */
+export const KIND_FILTERS: { key: string; kind: ProjectKind }[] = [
+  { key: 'webgis', kind: 'WebGIS' },
+  { key: 'eo', kind: 'Earth Observation' },
+  { key: 'fullstack', kind: 'Full-stack' },
 ];
 
 /** Category colour, used only for the small dot in the card's meta line. */
@@ -39,8 +33,8 @@ export function cardCover(p: Project): string | undefined {
 }
 
 /** "WEBGIS · 2026 · INTERNSHIP" style line. */
-export const metaLine = (p: Project, withRole = false) =>
-  [p.kind, p.year, p.context, withRole ? p.role : undefined].filter(Boolean).join(' · ');
+export const metaLine = (p: Project, kinds: Record<ProjectKind, string>, withRole = false) =>
+  [p.kind && kinds[p.kind], p.year, p.context, withRole ? p.role : undefined].filter(Boolean).join(' · ');
 
 // The last chosen filter is remembered for this tab, so "All projects" on a project page goes back to it.
 const FILTER_STORE = 'projects-filter';

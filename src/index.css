@@ -4,6 +4,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 中文没有真正的斜体，浏览器只会把字硬拉斜，所以中文界面不用斜体 */
+html:lang(zh) .italic:not(:lang(en)) {
+  font-style: normal;
+}
+
 /* Scroll-in animation used by the `reveal` class (see useReveal in hooks.ts) */
 .reveal {
   opacity: 0;

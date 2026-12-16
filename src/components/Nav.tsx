@@ -1,18 +1,47 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { FileText, Menu, X } from 'lucide-react';
-import { PROFILE } from '../content';
+import { useLang } from '../i18n/lang';
+import { LANGS } from '../i18n/ui';
 
 // Section links point at the home page ("/#about"), so they also work from project pages.
 const NAV = [
-  { label: 'Projects', hash: '#projects' },
-  { label: 'About', hash: '#about' },
-  { label: 'Experience', hash: '#experience' },
-  { label: 'Skills', hash: '#skills' },
-  { label: 'Contact', hash: '#contact' },
-];
+  { key: 'projects', hash: '#projects' },
+  { key: 'about', hash: '#about' },
+  { key: 'experience', hash: '#experience' },
+  { key: 'skills', hash: '#skills' },
+  { key: 'contact', hash: '#contact' },
+] as const;
+
+/** EN · 中文 · PL switcher. */
+function LangSwitch({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
+  const { lang, setLang, t } = useLang();
+  return (
+    <div className={`flex items-center gap-1 ${className}`} role="group" aria-label={t.language}>
+      {LANGS.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          lang={l.html}
+          aria-pressed={lang === l.code}
+          title={l.name}
+          onClick={() => setLang(l.code)}
+          className={`px-2 py-1 rounded-sm transition-colors ${
+            lang === l.code
+              ? dark ? 'bg-white text-zinc-900' : 'bg-zinc-900 text-white'
+              : dark ? 'text-zinc-400 hover:text-white' : 'text-zinc-500 hover:text-zinc-900'
+          }`}
+        >
+          {l.short}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Nav() {
+  const { t, c } = useLang();
+  const { PROFILE } = c;
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -32,33 +61,39 @@ export default function Nav() {
     <>
       <nav className="fixed top-0 w-full z-50 py-5 md:py-6 px-6 md:px-12 flex justify-between items-center text-zinc-900 bg-zinc-50/85 backdrop-blur-md border-b border-zinc-200/70">
         <Link to="/" className="text-xl font-bold tracking-[0.2em]">LY.ZHANG</Link>
-        <div className="hidden md:flex items-center space-x-10 text-[10px] font-bold tracking-[0.3em] uppercase">
+        <div className="hidden md:flex items-center gap-8 lg:gap-10 text-[10px] font-bold tracking-[0.3em] uppercase">
           {NAV.map((item) => (
-            <Link key={item.label} to={{ pathname: '/', hash: item.hash }} className="hover:text-emerald-600">{item.label}</Link>
+            <Link key={item.key} to={{ pathname: '/', hash: item.hash }} className="hover:text-emerald-600">{t.nav[item.key]}</Link>
           ))}
           {PROFILE.cvUrl && (
-            <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="border border-zinc-900 px-3 py-1.5 hover:bg-zinc-900 hover:text-white transition-colors">CV ↓</a>
+            <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="border border-zinc-900 px-3 py-1.5 hover:bg-zinc-900 hover:text-white transition-colors">{t.nav.cv}</a>
           )}
+          <LangSwitch className="tracking-[0.1em] -mr-2" />
         </div>
-        <button className="md:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
-          <Menu size={26} />
-        </button>
+        {/* 手机：语言切换直接放在顶栏，不用打开菜单 */}
+        <div className="md:hidden flex items-center gap-2">
+          <LangSwitch className="text-[11px] font-bold tracking-wider" />
+          <button className="p-2 -mr-2" aria-label={t.nav.openMenu} aria-expanded={open} onClick={() => setOpen(true)}>
+            <Menu size={26} />
+          </button>
+        </div>
       </nav>
 
       {open && (
         <div className="fixed inset-0 z-[60] bg-zinc-900 text-white flex flex-col px-6 py-6 md:hidden" role="dialog" aria-modal="true">
           <div className="flex justify-between items-center">
             <span className="text-xl font-bold tracking-[0.2em]">LY.ZHANG</span>
-            <button className="p-2 -mr-2" aria-label="Close menu" onClick={() => setOpen(false)}><X size={26} /></button>
+            <button className="p-2 -mr-2" aria-label={t.nav.closeMenu} onClick={() => setOpen(false)}><X size={26} /></button>
           </div>
           <div className="flex flex-col gap-6 mt-16 text-4xl font-bold tracking-tighter">
             {NAV.map((item) => (
-              <Link key={item.label} to={{ pathname: '/', hash: item.hash }} onClick={() => setOpen(false)}>{item.label}</Link>
+              <Link key={item.key} to={{ pathname: '/', hash: item.hash }} onClick={() => setOpen(false)}>{t.nav[item.key]}</Link>
             ))}
           </div>
+          <LangSwitch dark className="mt-12 text-sm font-bold tracking-wider" />
           {PROFILE.cvUrl && (
             <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="mt-auto flex items-center justify-center gap-3 py-4 bg-white text-zinc-900 text-sm font-bold tracking-widest uppercase">
-              <FileText size={18} /> Download CV
+              <FileText size={18} /> {t.downloadCv}
             </a>
           )}
         </div>

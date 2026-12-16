@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { ORDERED_PROJECTS, metaLine, recallFilter } from '../projects';
+import { metaLine, recallFilter } from '../projects';
+import { useLang } from '../i18n/lang';
 import { usePageTitle, useReveal } from '../hooks';
 import MediaSlider from '../components/MediaSlider';
 import { ProjectLinks, Tag } from '../components/ui';
@@ -59,13 +60,14 @@ function TeamDiagram({ themes, focus, linked }: { themes: string[]; focus: strin
 /** The page at /projects/<slug>. Everything on it comes from the project's entry in content.ts. */
 export default function ProjectPage() {
   const { slug } = useParams();
-  const PROJECTS = ORDERED_PROJECTS;
+  const { t, c, lang } = useLang();
+  const PROJECTS = c.PROJECTS;
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   const project = PROJECTS[index];
   const filter = recallFilter();
 
   usePageTitle(project?.title);
-  useReveal(slug);
+  useReveal(`${slug}-${lang}`);
 
   if (!project) return <NotFound />;
 
@@ -75,7 +77,7 @@ export default function ProjectPage() {
   return (
     <article className="relative z-10 pt-32 md:pt-40 pb-24 px-6 md:px-24 max-w-[1400px] mx-auto">
       <Link to={{ pathname: '/', search: filter ? `?kind=${filter}` : '', hash: '#projects' }} className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-500 hover:text-zinc-900 mb-12">
-        <ArrowLeft size={14} /> All projects
+        <ArrowLeft size={14} /> {t.project.all}
       </Link>
 
       {/* Header */}
@@ -84,8 +86,8 @@ export default function ProjectPage() {
           <span className="text-[10px] font-bold tracking-[0.2em] uppercase bg-zinc-900 text-white px-2 py-1">{project.label}</span>
           <span className="text-sm text-zinc-500">{project.period}</span>
         </div>
-        {metaLine(project, true) && (
-          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-500 -mt-3 mb-6">{metaLine(project, true)}</p>
+        {metaLine(project, t.kinds, true) && (
+          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-500 -mt-3 mb-6">{metaLine(project, t.kinds, true)}</p>
         )}
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter leading-[1.05] italic max-w-5xl mb-8">{project.title}</h1>
         <p className="text-xl md:text-2xl text-zinc-600 font-light leading-relaxed max-w-3xl mb-8">{project.summary}</p>
@@ -105,13 +107,13 @@ export default function ProjectPage() {
             </div>
           ))}
           <div>
-            <h2 className="text-[10px] font-bold text-zinc-400 uppercase mb-3 tracking-widest">Tech</h2>
+            <h2 className="text-[10px] font-bold text-zinc-400 uppercase mb-3 tracking-widest">{t.project.tech}</h2>
             <div className="flex flex-wrap gap-2">{project.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
           </div>
         </aside>
         {project.highlights.length > 0 && (
           <div className="lg:col-span-8">
-            <h2 className="text-3xl font-bold tracking-tight mb-6">Key contributions</h2>
+            <h2 className="text-3xl font-bold tracking-tight mb-6">{t.project.contributions}</h2>
             <ul className="space-y-4">
               {project.highlights.map((h) => (
                 <li key={h} className="flex gap-4 text-lg text-zinc-700"><Check size={20} className="text-emerald-600 shrink-0 mt-1" />{h}</li>
@@ -219,11 +221,11 @@ export default function ProjectPage() {
       {PROJECTS.length > 1 && (
         <nav className="grid sm:grid-cols-2 gap-6 pt-12 mt-8 border-t border-zinc-200">
           <Link to={`/projects/${prev.slug}`} className="group p-6 border border-zinc-200 hover:border-zinc-900 rounded-sm transition-colors">
-            <span className="flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-zinc-400 mb-2"><ArrowLeft size={12} /> Previous</span>
+            <span className="flex items-center gap-2 text-[10px] font-bold tracking-widest uppercase text-zinc-400 mb-2"><ArrowLeft size={12} /> {t.project.previous}</span>
             <span className="font-bold italic group-hover:text-emerald-700">{prev.title}</span>
           </Link>
           <Link to={`/projects/${next.slug}`} className="group p-6 border border-zinc-200 hover:border-zinc-900 rounded-sm transition-colors sm:text-right">
-            <span className="flex items-center gap-2 sm:justify-end text-[10px] font-bold tracking-widest uppercase text-zinc-400 mb-2">Next <ArrowRight size={12} /></span>
+            <span className="flex items-center gap-2 sm:justify-end text-[10px] font-bold tracking-widest uppercase text-zinc-400 mb-2">{t.project.next} <ArrowRight size={12} /></span>
             <span className="font-bold italic group-hover:text-emerald-700">{next.title}</span>
           </Link>
         </nav>

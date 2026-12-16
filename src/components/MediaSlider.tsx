@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { useLang } from '../i18n/lang';
 import type { Media } from '../types';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 /** Big preview box for a project: images, videos, YouTube or an embedded live web page. */
 export default function MediaSlider({ slides, title }: Props) {
+  const { t } = useLang();
   const [index, setIndex] = useState(0);
   const current = slides[index];
   // Don't auto-advance away from something the visitor may be interacting with.
@@ -55,7 +57,7 @@ export default function MediaSlider({ slides, title }: Props) {
           {slides.map((_, i) => (
             <button
               key={i}
-              aria-label={`Show slide ${i + 1}`}
+              aria-label={t.project.slide(i + 1)}
               onClick={() => setIndex(i)}
               className={`h-1 rounded-full transition-all duration-500 ${index === i ? 'w-12 bg-white' : 'w-4 bg-white/40'}`}
             />
@@ -64,8 +66,8 @@ export default function MediaSlider({ slides, title }: Props) {
       )}
 
       <div className="absolute bottom-5 right-5 z-20 flex gap-2">
-        {current.type === 'video' && <Badge live>Demo</Badge>}
-        {current.type === 'image' && <Badge>Gallery</Badge>}
+        {current.type === 'video' && <Badge live>{t.project.demo}</Badge>}
+        {current.type === 'image' && <Badge>{t.project.gallery}</Badge>}
         {current.type === 'embed' && (
           <a
             href={current.src}
@@ -73,7 +75,7 @@ export default function MediaSlider({ slides, title }: Props) {
             rel="noopener noreferrer"
             className="bg-zinc-900/80 hover:bg-emerald-600 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full flex items-center gap-2 backdrop-blur-sm transition-colors"
           >
-            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> Live · open full screen <ExternalLink size={12} />
+            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" /> {t.project.openFull} <ExternalLink size={12} />
           </a>
         )}
       </div>

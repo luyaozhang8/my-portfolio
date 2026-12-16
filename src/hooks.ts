@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PROFILE } from './content';
+import { useLang } from './i18n/lang';
 
 /** Fades in every `.reveal` element as it scrolls into view. Re-runs when `key` changes. */
 export function useReveal(key?: string) {
@@ -27,8 +27,9 @@ export function useReveal(key?: string) {
 
 /** Sets the browser tab title. */
 export function usePageTitle(title?: string) {
+  const { PROFILE } = useLang().c;
   useEffect(() => {
     const base = `${PROFILE.name} — ${PROFILE.title}`;
     document.title = title ? `${title} · ${PROFILE.name}` : base;
-  }, [title]);
+  }, [title, PROFILE]);
 }

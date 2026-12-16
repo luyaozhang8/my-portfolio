@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { FileText, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { PROFILE } from '../content';
+import { useLang } from '../i18n/lang';
 import Affiliations from './Affiliations';
 import ContactForm from './ContactForm';
 
@@ -8,8 +8,10 @@ interface ContactItem { icon: ReactNode; label: string; text: string; href: stri
 
 /** Dark contact block + footer, shown at the bottom of every page. */
 export default function Contact() {
+  const { t, c } = useLang();
+  const { PROFILE } = c;
   const contacts = [
-    PROFILE.email && { icon: <Mail />, label: 'Email', text: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    PROFILE.email && { icon: <Mail />, label: t.contact.email, text: PROFILE.email, href: `mailto:${PROFILE.email}` },
     PROFILE.linkedin && {
       icon: <Linkedin />,
       label: 'LinkedIn',
@@ -17,23 +19,23 @@ export default function Contact() {
       href: PROFILE.linkedin,
     },
     PROFILE.github && { icon: <Github />, label: 'GitHub', text: PROFILE.github, href: `https://github.com/${PROFILE.github}` },
-    PROFILE.phone && { icon: <Phone />, label: 'Phone', text: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}` },
+    PROFILE.phone && { icon: <Phone />, label: t.contact.phone, text: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/[^+\d]/g, '')}` },
   ].filter(Boolean) as ContactItem[];
 
   const cols = contacts.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : contacts.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
 
   return (
     <section id="contact" className="py-32 bg-zinc-900 text-white px-6 relative overflow-hidden z-10 text-center">
-      <span className="text-xs font-bold tracking-[0.5em] text-emerald-400 mb-10 block uppercase">{PROFILE.workStatus || 'Get in touch'}</span>
-      <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-10 uppercase text-zinc-300">UNVEILING COMPLEXITY.<br /> EMPOWERING RESCUE.</h2>
+      <span className="text-xs font-bold tracking-[0.5em] text-emerald-400 mb-10 block uppercase">{PROFILE.workStatus || t.contact.getInTouch}</span>
+      <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-10 uppercase text-zinc-300">{t.contact.slogan[0]}<br /> {t.contact.slogan[1]}</h2>
       <p className="text-zinc-400 text-xl font-light mb-14 max-w-3xl mx-auto">
-        Looking for a WebGIS or geovisualisation internship in Europe. I'd love to hear about your team — let&rsquo;s talk.
+        {t.contact.intro}
       </p>
       {/* 留言表单：访客直接在页面上发消息 */}
       <ContactForm />
       {PROFILE.cvUrl && (
         <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 mb-16 px-8 py-4 border border-zinc-600 text-zinc-200 text-sm font-bold tracking-widest uppercase rounded-sm hover:bg-white hover:text-zinc-900 transition-colors">
-          <FileText size={18} /> Download CV
+          <FileText size={18} /> {t.downloadCv}
         </a>
       )}
       <div className={`grid gap-6 max-w-5xl mx-auto mb-24 ${cols}`}>
