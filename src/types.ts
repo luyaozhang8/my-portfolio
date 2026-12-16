@@ -15,6 +15,8 @@ export interface CaseStudySection {
   paragraphs?: string[];
   /** Each string becomes one bullet point. */
   bullets?: string[];
+  /** Team diagram: theme boxes in a row and a highlighted box below, linked by thin lines to the themes listed in linked. */
+  team?: { themes: string[]; focus: string; linked: string[] };
   /** Numbered steps, side by side on wide screens and stacked on phones. */
   steps?: { title: string; text: string }[];
   /** Big-number cards shown side by side: the number and one short line. */

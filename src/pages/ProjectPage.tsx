@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { PROJECTS } from '../content';
 import { usePageTitle, useReveal } from '../hooks';
@@ -14,6 +14,46 @@ function rich(text: string): ReactNode {
     if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
     return part;
   });
+}
+
+/** Theme boxes with a highlighted "my part" box below; thin lines show which themes it zooms into. */
+function TeamDiagram({ themes, focus, linked }: { themes: string[]; focus: string; linked: string[] }) {
+  const idx = linked.map((l) => themes.indexOf(l)).filter((i) => i >= 0);
+  const first = Math.min(...idx);
+  const last = Math.max(...idx);
+  const cols = { gridTemplateColumns: `repeat(${themes.length}, minmax(0, 1fr))` };
+  return (
+    <figure className="pt-2" aria-label={`${themes.join(', ')}; ${focus}`}>
+      {/* 宽屏：一行主题方块，相关主题用细线连到下方高亮方块 */}
+      <div className="hidden sm:block">
+        <div className="grid gap-3" style={cols}>
+          {themes.map((th, i) => (
+            <div key={th} className={`p-4 text-sm font-semibold rounded-sm border bg-white text-center ${idx.includes(i) ? 'border-emerald-600 text-zinc-900' : 'border-zinc-200 text-zinc-600'}`}>{th}</div>
+          ))}
+        </div>
+        <div className="grid gap-3 h-10" style={cols}>
+          {themes.map((th, i) => (
+            <div key={th} className="flex justify-center">
+              {idx.includes(i) && <span className="w-px h-full bg-emerald-600" />}
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-3" style={cols}>
+          <div className="p-4 rounded-sm bg-emerald-600 text-white font-bold text-center flex items-center justify-center gap-2" style={{ gridColumn: `${first + 1} / ${last + 2}` }}>
+            <ArrowDown size={16} className="shrink-0" />{focus}
+          </div>
+        </div>
+      </div>
+      {/* 手机：竖排 */}
+      <div className="sm:hidden space-y-2">
+        {themes.map((th, i) => (
+          <div key={th} className={`p-3 text-sm font-semibold rounded-sm border bg-white ${idx.includes(i) ? 'border-emerald-600 border-l-4 text-zinc-900' : 'border-zinc-200 text-zinc-600'}`}>{th}</div>
+        ))}
+        <div className="flex justify-center text-emerald-600"><ArrowDown size={18} /></div>
+        <div className="p-3 rounded-sm bg-emerald-600 text-white font-bold text-center">{focus}</div>
+      </div>
+    </figure>
+  );
 }
 
 /** The page at /projects/<slug>. Everything on it comes from the project's entry in content.ts. */
@@ -97,6 +137,7 @@ export default function ProjectPage() {
               </ol>
             )}
           <div className={`lg:col-span-8 space-y-5 text-lg text-zinc-700 leading-relaxed ${section.paragraphs || section.steps ? 'lg:col-start-5' : ''}`}>
+            {section.team && <TeamDiagram {...section.team} />}
             {section.stats && (
               <div className="grid gap-3 sm:grid-cols-3 pt-2">
                 {section.stats.map((s) => (

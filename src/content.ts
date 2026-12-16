@@ -96,9 +96,9 @@ export const PROJECTS: Project[] = [
   {
     slug: "al-fawwar-built-up-change",
     label: "Earth Observation · Humanitarian",
-    title: "Is the Camp Growing Out, or Up? Built-up Change in Al-Fawwar Refugee Camp, 2022–2026",
+    title: "A Changing Landscape in Hebron — Zooming in on Al-Fawwar Camp",
     period: "Nov 2026",
-    summary: "My part of a 15-student GeoHumanitarian hackathon in the Copernicus Master in Digital Earth, answering a question from Médecins Sans Frontières (MSF) about change in the Hebron area. I measured building change in Al-Fawwar refugee camp from 1 m imagery and compared it with a nearby village.",
+    summary: "A 15-student GeoHumanitarian hackathon on a question from Médecins Sans Frontières (MSF): how has the landscape around Hebron changed since 2020? While the group mapped vegetation, land cover, building and population change across the region, I zoomed in on one special place — Al-Fawwar refugee camp — to see whether it follows the regional trend. Is the camp growing out, or up?",
     highlights: [
       "Built a five-step change-detection workflow on 1 m imagery: co-registration, K-means classification, masking, hand checks and accuracy-based correction",
       "Showed that a naive image comparison is mostly noise: 96% of flagged pixels in the camp core were removed as misalignment, shadow or sharpness differences",
@@ -108,9 +108,9 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Google Earth Engine", "Python (Colab)", "QGIS", "ArcGIS Pro", "K-means", "Change detection", "Accuracy assessment"],
     meta: [
-      ["Type", "Group hackathon · individual analysis"],
-      ["My role", "Al-Fawwar camp analysis (solo)"],
-      ["Commissioned question", "Médecins Sans Frontières (MSF)"],
+      ["Type", "Group hackathon · my own zoom-in study"],
+      ["My role", "Al-Fawwar camp analysis (solo, own data)"],
+      ["Course", "GeoHumanitarian Action · Copernicus Master in Digital Earth"],
     ],
     media: [
       { type: "embed", src: "https://tommihab.github.io/Hebron-StoryMap/#fawwar", title: "Group StoryMap — Al Fawwar chapter (live)" },
@@ -124,17 +124,29 @@ export const PROJECTS: Project[] = [
     },
     caseStudy: [
       {
-        heading: "The question",
+        heading: "The group project",
         paragraphs: [
-          "Médecins Sans Frontières asked our class whether Earth observation could help substantiate reports of building expansion, demolition, displacement and agricultural land loss around Hebron between 2020 and 2026. The class worked in four teams — context data, existing products, optical imagery and radar — and combined the results in one StoryMap.",
-          "In the optical team, I took on one place on my own: **Al-Fawwar refugee camp**. My question was simple: *is the camp growing out, or up?* To have a fair reference, I ran the same analysis for **Khursa**, an ordinary village nearby.",
+          "Médecins Sans Frontières asked our class how Earth observation could show landscape change around Hebron between 2020 and 2026. Over two to three weeks, about fifteen of us split the work by theme — vegetation, land cover, buildings and population — each finding our own data, and wrote the results together as one StoryMap.",
         ],
-        images: [{ src: "/images/projects/alfawwar-study-areas.webp", caption: "Study areas within the project footprint: Al-Fawwar camp (magenta) and Khursa village (yellow).", alt: "Satellite overview of the project footprint with Al-Fawwar camp outlined in magenta and Khursa village in yellow" }],
+        team: {
+          themes: ["Vegetation change", "Land-cover change", "Building change", "Population change"],
+          focus: "Zoom-in: Al-Fawwar refugee camp (my part)",
+          linked: ["Building change", "Population change"],
+        },
+        link: { href: "https://tommihab.github.io/Hebron-StoryMap/", label: "View the group StoryMap" },
+      },
+      {
+        heading: "Why zoom in on the camp",
+        paragraphs: [
+          "Regional analyses describe the average picture. A refugee camp is not an average place: it is small, very dense and bounded, so it may change in a very different way from the towns and villages around it. I wanted to see exactly that difference — does the camp follow the regional growth in buildings and population, or not?",
+          "My question was simple: *is the camp growing out, or up?* To have a fair reference, I ran the same analysis for **Khursa**, an ordinary village nearby.",
+        ],
+        images: [{ src: "/images/projects/alfawwar-study-areas.webp", caption: "Study areas: Al-Fawwar camp (magenta) and Khursa village (yellow).", alt: "Satellite overview of the project footprint with Al-Fawwar camp outlined in magenta and Khursa village in yellow" }],
       },
       {
         heading: "Why 1 m imagery",
         paragraphs: [
-          "The regional analysis used Sentinel-2 at 10 m. At that scale the camp is one grey block; individual buildings only become visible at about 1 m. I therefore used two Esri World Imagery Wayback scenes, from **2 February 2022** and **29 January 2026**.",
+          "Regional change mapping usually works with Sentinel-2 at 10 m. At that scale the camp is one grey block; individual buildings only become visible at about 1 m. I therefore used two Esri World Imagery Wayback scenes, from **2 February 2022** and **29 January 2026**.",
         ],
         images: [{ src: "/images/projects/alfawwar-resolution-10m-vs-1m.webp", caption: "The same camp at 10 m (Sentinel-2 scale) and 1 m (Esri Wayback).", alt: "Al-Fawwar camp shown at 10 m and at 1 m pixel size side by side" }],
       },
@@ -227,18 +239,26 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
+        heading: "What the zoom-in shows",
+        paragraphs: [
+          "Seen from the region, growth means new buildings spreading over open land. Up close, Al-Fawwar tells a different story: the camp core has almost no room left and barely expands, while its population keeps rising — so it grows **up and inward**, not out. The new construction happens at its edges, in the surrounding ring.",
+          "This is the kind of difference a 10 m regional view cannot show, and the reason I treated the camp as its own case. My analysis is a separate chapter of the group StoryMap.",
+        ],
+      },
+      {
         heading: "What I learned",
         bullets: [
           "At 1 m, the hard part of change detection is not finding change but proving it is real. Most of my time went into removing false change.",
           "Reporting a weak result (40% for “lost”) is part of the result.",
           "A comparison area (Khursa) turned a single number into a finding.",
           "In a sensitive context, precise and neutral wording matters as much as the analysis.",
+          "In a group project, looking for the place where the overall picture may not hold gave me a clear, self-contained question.",
         ],
       },
       {
-        heading: "Team and credits",
+        heading: "How we worked and credits",
         paragraphs: [
-          "Group project in the course *GeoHumanitarian Action* (Copernicus Master in Digital Earth, University of Salzburg), with 15 students in four teams. I worked in the Optical EO team; the Al-Fawwar analysis on this page is my individual contribution. Full team credits are in the StoryMap.",
+          "Each of us owned one theme and found our own data. One teammate set up a GitHub-based StoryMap editor, and we wrote our chapters in it together. The Al-Fawwar analysis on this page — data, method and results — is my individual contribution; full team credits are in the StoryMap.",
         ],
         link: { href: "https://tommihab.github.io/Hebron-StoryMap/", label: "View the group StoryMap" },
       },
