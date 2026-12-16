@@ -113,6 +113,7 @@ export const PROJECTS: Project[] = [
       ["Commissioned question", "Médecins Sans Frontières (MSF)"],
     ],
     media: [
+      { type: "embed", src: "https://tommihab.github.io/Hebron-StoryMap/#fawwar", title: "Group StoryMap — Al Fawwar chapter (live)" },
       { type: "image", src: "/images/projects/alfawwar-change-map-and-density.webp", fit: "contain", alt: "Built-up change map of Al-Fawwar camp, 2022 to 2026, and new building area per 50 m cell" },
       { type: "image", src: "/images/projects/alfawwar-resolution-10m-vs-1m.webp", fit: "contain", alt: "The same camp at 10 m and 1 m resolution" },
       { type: "image", src: "/images/projects/alfawwar-vs-khursa-comparison.webp", fit: "contain", alt: "New buildings and existing building cover: Al-Fawwar camp versus Khursa village" },
