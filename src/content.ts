@@ -24,7 +24,7 @@ export const PROFILE = {
   languages: "English (C1), Chinese (native)",
   cvUrl: "/Luyao_Zhang_CV.pdf",   // the PDF lives in public/ — write the path WITHOUT "public"
   photo: "",                      // e.g. "/photo.jpg" after putting photo.jpg in public/
-  avatar: "/me.webp",             // round photo on the first screen; "" hides it
+  banner: "/me-banner.webp",      // full-width photo strip at the top of the home page; "" hides it
   siteUrl: "https://portfolioluyao.vercel.app",
 };
 
