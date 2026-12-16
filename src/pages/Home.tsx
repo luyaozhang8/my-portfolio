@@ -24,20 +24,29 @@ export default function Home() {
 
   return (
     <>
-      {/* ---------- Photo strip ---------- */}
-      {PROFILE.banner && (
-        <div className="relative z-10 mt-[69px] md:mt-[77px] h-40 md:h-56 lg:h-72 overflow-hidden">
-          <img src={PROFILE.banner} alt={`${PROFILE.name} sitting on a log in a mountain lake`} className="w-full h-full object-cover object-[50%_30%]" />
-        </div>
-      )}
-
       {/* ---------- Hero ---------- */}
-      <section className={`flex flex-col justify-center px-6 md:px-24 max-w-[1920px] mx-auto relative overflow-hidden z-10 ${PROFILE.banner ? 'pt-10 md:pt-14 pb-14' : 'min-h-[max(560px,75vh)] pt-24 pb-8'}`}>
+      <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal">
           <span className="text-xs font-bold tracking-[0.4em] text-zinc-500 uppercase block mb-8">— {PROFILE.name} · {PROFILE.title}</span>
+          <div className="relative">
+          {PROFILE.banner && (
+            <div
+              className="absolute left-1/2 -translate-x-1/2 w-screen -top-14 -bottom-4 md:-top-20 md:-bottom-2 -z-10 overflow-hidden pointer-events-none"
+              style={{ maskImage: 'linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent)' }}
+              aria-hidden="true"
+            >
+              {/* 宽屏只铺右边约 70%，左缘渐隐，人物落在大字右侧；手机铺满、更淡 */}
+              <div
+                className="absolute inset-y-0 right-0 w-full lg:w-[70%] lg:[mask-image:linear-gradient(to_right,transparent,#000_35%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent,#000_35%)]"
+              >
+                <img src={PROFILE.banner} alt="" className="w-full h-full object-cover object-[50%_55%] opacity-20 lg:opacity-35" />
+              </div>
+            </div>
+          )}
           <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-12">
             {HERO.headline[0]} <br /><span className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
           </h1>
+          </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
             <div className="max-w-2xl">
               <p className="text-2xl text-zinc-700 font-light leading-relaxed">{HERO.tagline}</p>
@@ -60,7 +69,9 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+        {!PROFILE.banner && (
+          <div className="absolute right-[-5%] top-[20%] text-[25vw] font-bold text-zinc-200/40 select-none -z-10 leading-none tracking-tighter" aria-hidden="true">GIS</div>
+        )}
       </section>
 
       <ProjectsOverview />
