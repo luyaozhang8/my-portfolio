@@ -28,7 +28,7 @@ export default function MediaSlider({ slides, title }: Props) {
         {slides.map((slide, i) => (
           <div key={i} className="min-w-full h-full relative flex items-center justify-center bg-zinc-900" aria-hidden={i !== index}>
             {slide.type === 'image' && (
-              <img src={slide.src} alt={slide.alt ?? title} loading="lazy" className="w-full h-full object-cover" />
+              <img src={slide.src} alt={slide.alt ?? title} loading="lazy" className={`w-full h-full ${slide.fit === 'contain' ? 'object-contain bg-white' : 'object-cover'}`} />
             )}
             {slide.type === 'video' && (
               <video src={slide.src} autoPlay loop muted playsInline className="w-full h-full object-cover" />

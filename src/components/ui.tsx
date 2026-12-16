@@ -28,7 +28,7 @@ export function ProjectLinks({ project, showCaseStudy = true }: { project: Proje
       )}
       {project.links?.live && (
         <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={`${btn} border border-zinc-900 hover:bg-zinc-900 hover:text-white`}>
-          Live site <ExternalLink size={14} />
+          {project.links.liveLabel ?? 'Live site'} <ExternalLink size={14} />
         </a>
       )}
       {project.links?.code && (

@@ -1,10 +1,20 @@
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { PROJECTS } from '../content';
 import { usePageTitle, useReveal } from '../hooks';
 import MediaSlider from '../components/MediaSlider';
 import { ProjectLinks, Tag } from '../components/ui';
 import NotFound from './NotFound';
+
+/** Turns **bold** and *italic* in case-study text into elements. */
+function rich(text: string): ReactNode {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={i} className="font-semibold text-zinc-900">{part.slice(2, -2)}</strong>;
+    if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
+    return part;
+  });
+}
 
 /** The page at /projects/<slug>. Everything on it comes from the project's entry in content.ts. */
 export default function ProjectPage() {
@@ -68,21 +78,93 @@ export default function ProjectPage() {
 
       {/* Optional case-study sections */}
       {project.caseStudy?.map((section) => (
-        <section key={section.heading} className="grid lg:grid-cols-12 gap-12 py-12 border-t border-zinc-200 reveal">
+        <section key={section.heading} className="grid lg:grid-cols-12 gap-x-12 gap-y-6 py-12 border-t border-zinc-200 reveal">
           <h2 className="lg:col-span-4 text-3xl font-bold tracking-tight">{section.heading}</h2>
-          <div className="lg:col-span-8 space-y-5 text-lg text-zinc-700 leading-relaxed">
-            {section.paragraphs?.map((p) => <p key={p}>{p}</p>)}
+          {section.paragraphs && (
+            <div className="lg:col-span-8 space-y-5 text-lg text-zinc-700 leading-relaxed">
+              {section.paragraphs.map((p) => <p key={p}>{rich(p)}</p>)}
+            </div>
+          )}
+          {section.steps && (
+            <ol className="lg:col-span-12 grid gap-3 md:grid-cols-5">
+                {section.steps.map((s, i) => (
+                  <li key={s.title} className={`p-4 rounded-sm border ${i === section.steps!.length - 1 ? 'bg-zinc-900 border-zinc-900 text-white' : 'bg-white border-zinc-200'}`}>
+                    <span className={`block text-2xl font-black mb-2 ${i === section.steps!.length - 1 ? 'text-emerald-400' : 'text-emerald-600'}`}>{i + 1}</span>
+                    <span className="block font-bold text-base leading-snug mb-2">{s.title}</span>
+                    <span className={`block text-sm leading-relaxed ${i === section.steps!.length - 1 ? 'text-zinc-300' : 'text-zinc-600'}`}>{s.text}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          <div className={`lg:col-span-8 space-y-5 text-lg text-zinc-700 leading-relaxed ${section.paragraphs || section.steps ? 'lg:col-start-5' : ''}`}>
+            {section.stats && (
+              <div className="grid gap-3 sm:grid-cols-3 pt-2">
+                {section.stats.map((s) => (
+                  <div key={s.value + s.label} className="p-5 bg-white border border-zinc-200 rounded-sm">
+                    <span className="block text-4xl font-black tracking-tight text-emerald-700 mb-2">{s.value}</span>
+                    <span className="block text-sm text-zinc-600 leading-snug">{s.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {section.bars && (
+              <figure className="pt-2">
+                {section.bars.title && <figcaption className="text-sm font-bold text-zinc-900 mb-3">{section.bars.title}</figcaption>}
+                <div className="space-y-3">
+                  {section.bars.rows.map((r) => (
+                    <div key={r.label} className="grid grid-cols-[7.5rem_1fr] items-center gap-3 text-sm">
+                      <span className="text-zinc-600">{r.label}</span>
+                      <div className="flex h-8 rounded-sm overflow-hidden bg-zinc-100" role="img" aria-label={`${r.label}: ${r.value}% ${section.bars!.valueLabel}`}>
+                        <div className="bg-emerald-600 text-white font-bold flex items-center px-2 min-w-[3rem]" style={{ width: `${r.value}%` }}>{r.value}%</div>
+                        {section.bars!.restLabel && <div className="flex-1 flex items-center justify-center text-zinc-500">{100 - r.value}%</div>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-5 mt-3 text-xs text-zinc-500">
+                  <span className="flex items-center gap-2"><span className="w-3 h-3 bg-emerald-600 rounded-sm" />{section.bars.valueLabel}</span>
+                  {section.bars.restLabel && <span className="flex items-center gap-2"><span className="w-3 h-3 bg-zinc-200 rounded-sm" />{section.bars.restLabel}</span>}
+                </div>
+              </figure>
+            )}
+            {section.table && (
+              <div className="overflow-x-auto pt-2">
+                <table className="w-full text-sm md:text-base border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-zinc-900 text-left">
+                      {section.table.head.map((h, i) => <th key={h} className={`py-2 pr-4 font-bold text-zinc-900 align-bottom ${i > 0 ? 'text-right' : ''}`}>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, ri) => {
+                      const bold = section.table!.boldLastRow && ri === section.table!.rows.length - 1;
+                      return (
+                        <tr key={row.join('|')} className={`border-b border-zinc-200 ${bold ? 'font-bold text-zinc-900 border-t-2 border-t-zinc-300' : ''}`}>
+                          {row.map((c, ci) => <td key={ci} className={`py-2 pr-4 ${ci > 0 ? 'text-right tabular-nums' : 'min-w-[8rem]'}`}>{c}</td>)}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {section.notes?.map((p) => <p key={p}>{rich(p)}</p>)}
             {section.bullets && (
               <ul className="space-y-3">
-                {section.bullets.map((b) => (<li key={b} className="flex gap-4"><Check size={18} className="text-emerald-600 shrink-0 mt-1.5" />{b}</li>))}
+                {section.bullets.map((b) => (<li key={b} className="flex gap-4"><Check size={18} className="text-emerald-600 shrink-0 mt-1.5" /><span>{rich(b)}</span></li>))}
               </ul>
             )}
             {section.images?.map((img) => (
               <figure key={img.src} className="pt-2">
-                <img src={img.src} alt={img.caption ?? section.heading} loading="lazy" className="w-full rounded-sm border border-zinc-200 shadow-sm" />
+                <img src={img.src} alt={img.alt ?? img.caption ?? section.heading} loading="lazy" className="w-full rounded-sm border border-zinc-200 shadow-sm" />
                 {img.caption && <figcaption className="text-sm text-zinc-500 mt-3">{img.caption}</figcaption>}
               </figure>
             ))}
+            {section.link && (
+              <a href={section.link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-bold tracking-widest uppercase rounded-sm border border-zinc-900 hover:bg-zinc-900 hover:text-white transition-colors">
+                {section.link.label} <ExternalLink size={14} />
+              </a>
+            )}
           </div>
         </section>
       ))}

@@ -39,7 +39,7 @@ export const ABOUT = {
   paragraphs: [
     "I'm Luyao, a WebGIS frontend developer and an explorer at heart. I hold a B.Eng. in Information Management and Information Systems — a computer-science-oriented program — from the Institute of Disaster Prevention, where courses in GIS and web programming got me into building software around maps and spatial data.",
     "During my internship at GeoQuater Digital Earth I led the frontend of four seismic WebGIS projects with Vue.js, OpenLayers and GeoServer — two of them went into production while I was there. Today I'm pursuing the Copernicus Master in Digital Earth (Erasmus Mundus, GeoVIS track) in Salzburg and Olomouc.",
-    "I'm looking for a WebGIS development internship — building web maps, geospatial dashboards or data-visualisation tools.",
+    "I'm looking for a WebGIS development internship — building web maps, geospatial dashboards or data-visualisation tools, including Earth-observation work for humanitarian and environmental questions.",
   ],
 };
 
@@ -92,6 +92,156 @@ export const PROJECTS: Project[] = [
       live: "https://active-fault-explorer-demo.vercel.app",
       code: "https://github.com/luyaozhang8/active-fault-explorer-demo",
     },
+  },
+  {
+    slug: "al-fawwar-built-up-change",
+    label: "Earth Observation · Humanitarian",
+    title: "Is the Camp Growing Out, or Up? Built-up Change in Al-Fawwar Refugee Camp, 2022–2026",
+    period: "Nov 2026",
+    summary: "My part of a 15-student GeoHumanitarian hackathon in the Copernicus Master in Digital Earth, answering a question from Médecins Sans Frontières (MSF) about change in the Hebron area. I measured building change in Al-Fawwar refugee camp from 1 m imagery and compared it with a nearby village.",
+    highlights: [
+      "Built a five-step change-detection workflow on 1 m imagery: co-registration, K-means classification, masking, hand checks and accuracy-based correction",
+      "Showed that a naive image comparison is mostly noise: 96% of flagged pixels in the camp core were removed as misalignment, shadow or sharpness differences",
+      "Found the camp core barely grew (+1% new buildings) while its 200 m ring grew +11%, compared with +17% in Khursa village",
+      "Linked imagery with PCBS population projections: +10% people on almost the same footprint, so the camp is getting denser",
+      "Validated with 20 random points per class: 77.5% overall agreement in Al-Fawwar, 76.2% in Khursa, and reported the weak 'lost' class (40%) openly",
+    ],
+    tags: ["Google Earth Engine", "Python (Colab)", "QGIS", "ArcGIS Pro", "K-means", "Change detection", "Accuracy assessment"],
+    meta: [
+      ["Type", "Group hackathon · individual analysis"],
+      ["My role", "Al-Fawwar camp analysis (solo)"],
+      ["Commissioned question", "Médecins Sans Frontières (MSF)"],
+    ],
+    media: [
+      { type: "image", src: "/images/projects/alfawwar-change-map-and-density.webp", fit: "contain", alt: "Built-up change map of Al-Fawwar camp, 2022 to 2026, and new building area per 50 m cell" },
+      { type: "image", src: "/images/projects/alfawwar-resolution-10m-vs-1m.webp", fit: "contain", alt: "The same camp at 10 m and 1 m resolution" },
+      { type: "image", src: "/images/projects/alfawwar-vs-khursa-comparison.webp", fit: "contain", alt: "New buildings and existing building cover: Al-Fawwar camp versus Khursa village" },
+    ],
+    links: {
+      live: "https://tommihab.github.io/Hebron-StoryMap/",
+      liveLabel: "Group StoryMap",
+    },
+    caseStudy: [
+      {
+        heading: "The question",
+        paragraphs: [
+          "Médecins Sans Frontières asked our class whether Earth observation could help substantiate reports of building expansion, demolition, displacement and agricultural land loss around Hebron between 2020 and 2026. The class worked in four teams — context data, existing products, optical imagery and radar — and combined the results in one StoryMap.",
+          "In the optical team, I took on one place on my own: **Al-Fawwar refugee camp**. My question was simple: *is the camp growing out, or up?* To have a fair reference, I ran the same analysis for **Khursa**, an ordinary village nearby.",
+        ],
+        images: [{ src: "/images/projects/alfawwar-study-areas.webp", caption: "Study areas within the project footprint: Al-Fawwar camp (magenta) and Khursa village (yellow).", alt: "Satellite overview of the project footprint with Al-Fawwar camp outlined in magenta and Khursa village in yellow" }],
+      },
+      {
+        heading: "Why 1 m imagery",
+        paragraphs: [
+          "The regional analysis used Sentinel-2 at 10 m. At that scale the camp is one grey block; individual buildings only become visible at about 1 m. I therefore used two Esri World Imagery Wayback scenes, from **2 February 2022** and **29 January 2026**.",
+        ],
+        images: [{ src: "/images/projects/alfawwar-resolution-10m-vs-1m.webp", caption: "The same camp at 10 m (Sentinel-2 scale) and 1 m (Esri Wayback).", alt: "Al-Fawwar camp shown at 10 m and at 1 m pixel size side by side" }],
+      },
+      {
+        heading: "Five steps from two images to verified change",
+        steps: [
+          { title: "Imagery", text: "2022-02-02 and 2026-01-29, Esri Wayback, ~1 m." },
+          { title: "Align + classify", text: "Co-register the two scenes; K-means on colour and texture; select roof classes." },
+          { title: "Mask + denoise", text: "Remove OSM roads, shadow and vegetation; 2 m positional tolerance; minimum patch size 30 m²." },
+          { title: "Check by hand", text: "Inspect the largest patches in QGIS; 20 random points per class." },
+          { title: "Correct + compare", text: "Correct the figures with the sampled accuracy; compare camp core, 200 m ring, Khursa village and its ring." },
+        ],
+        notes: [
+          "One example of why masking mattered: roads look like flat roofs to the classifier. Road strips made up **17–19% of the pixels** first labelled “built-up”, so I masked them with OpenStreetMap roads.",
+        ],
+        images: [{ src: "/images/projects/alfawwar-workflow-five-steps.webp", caption: "Step 3 example: built-up pixels before and after removing OSM road strips.", alt: "Five-step workflow and an example of built-up pixels before and after removing road strips" }],
+      },
+      {
+        heading: "Most “change” was noise",
+        paragraphs: [
+          "Comparing the two dates directly flags change almost everywhere — even in blocks where nothing was built. The 2022 scene is sharper with short shadows; the 2026 scene is blurrier with long shadows, and the viewing angle and alignment differ slightly.",
+          "After co-registration, a shadow mask, a 2 m position tolerance and a 30 m² minimum patch size, only **4%** of the flagged pixels in the camp core and **17%** in the surrounding ring were kept as real change.",
+        ],
+        bars: {
+          title: "Share of pixels flagged as “changed”",
+          valueLabel: "Kept as real change",
+          restLabel: "Removed as noise",
+          rows: [
+            { label: "Camp core", value: 4 },
+            { label: "200 m ring", value: 17 },
+          ],
+        },
+        images: [{ src: "/images/projects/alfawwar-noise-filtering.webp", alt: "The same blocks in the camp core in 2022 and 2026, with different sharpness and shadows, and the share of flagged pixels kept or removed" }],
+      },
+      {
+        heading: "What changed",
+        paragraphs: [
+          "The camp core barely grew: new buildings equal about **+1%** of its 2022 buildings. Most new construction sits along the southern and south-eastern edge, in the 200 m ring around the camp (**+11%**), which also had the highest density of new building area per km² of the four areas I compared.",
+        ],
+        stats: [
+          { value: "+1%", label: "Camp core, new buildings as % of 2022 buildings" },
+          { value: "+11%", label: "200 m ring around the camp" },
+          { value: "Highest", label: "New building area per km² of the four areas, in the camp ring" },
+        ],
+        images: [{ src: "/images/projects/alfawwar-change-map-and-density.webp", caption: "Orange = new built-up, blue = flagged as lost (checked by hand). Right: new built-up area per 50 m cell.", alt: "Built-up change map of Al-Fawwar camp, 2022 to 2026, and new building area per 50 m cell" }],
+      },
+      {
+        heading: "Compared with an ordinary village",
+        paragraphs: [
+          "Khursa village shows the opposite pattern: it started with little land covered by buildings and grew much more.",
+        ],
+        table: {
+          head: ["Area", "New buildings 2022→2026 (% of 2022 buildings, corrected)", "Land covered by buildings in 2022"],
+          rows: [
+            ["Al-Fawwar camp core", "+1%", "48%"],
+            ["Al-Fawwar 200 m ring", "+11%", "24%"],
+            ["Khursa village", "+17%", "8%"],
+            ["Khursa 200 m ring", "+19%", "6%"],
+          ],
+        },
+        notes: [
+          "Nearly half of the camp core was already covered by buildings in 2022, so there is little free land left to build on.",
+        ],
+        images: [{ src: "/images/projects/alfawwar-vs-khursa-comparison.webp", caption: "Yellow = PCBS village boundary. Bright bare slopes in the north were removed in the correction.", alt: "New buildings and existing building cover: Al-Fawwar camp versus Khursa village, with the Khursa change map" }],
+      },
+      {
+        heading: "More people on the same land",
+        paragraphs: [
+          "Imagery shows footprints, not people, so I combined it with population figures. PCBS projections put the camp at **8,618 → 9,506** people (**+10%**) over the same period, while building footprint grew only about 1%. Footprint per person fell from about **16 to 15 m²**. For Khursa, population was estimated from its 2017–2021 trend (+11%), and building growth (+17%) outpaced it.",
+          "Together with zero demolitions recorded in the camp for 2022–2026 (imagery and OCHA records), this points to the camp **growing up rather than out** — extra storeys or more crowded homes. Satellites cannot see storeys, so this is an inference, not a measurement. For context, UNRWA reported about 47,000 people per km² in the camp in 2023.",
+        ],
+        images: [{ src: "/images/projects/alfawwar-population-density.webp", alt: "Population growth versus new buildings for Al-Fawwar camp and Khursa village, footprint per person and a 2026 view of the camp core" }],
+      },
+      {
+        heading: "How far to trust it",
+        table: {
+          head: ["Class (20 random points each)", "Al-Fawwar", "Khursa"],
+          rows: [
+            ["Built-up, no change", "95%", "90%"],
+            ["Not built-up", "95%", "100%"],
+            ["New", "80%", "75%"],
+            ["Lost", "40%", "40%"],
+            ["Overall", "77.5%", "76.2%"],
+          ],
+          boldLastRow: true,
+        },
+        notes: [
+          "Figures in this project are corrected: patches I checked by hand count as checked, the rest are discounted by the sampled accuracy.",
+          "**Limitations.** The “lost” class is unreliable (40%) — parallax and remaining shadows often look like disappearing buildings — so I do not report demolitions from imagery alone. Different image dates, sharpness and viewing angles limit what 1 m optical data can show. Population figures are projections, not counts. And from imagery I cannot tell who built a structure or why.",
+        ],
+      },
+      {
+        heading: "What I learned",
+        bullets: [
+          "At 1 m, the hard part of change detection is not finding change but proving it is real. Most of my time went into removing false change.",
+          "Reporting a weak result (40% for “lost”) is part of the result.",
+          "A comparison area (Khursa) turned a single number into a finding.",
+          "In a sensitive context, precise and neutral wording matters as much as the analysis.",
+        ],
+      },
+      {
+        heading: "Team and credits",
+        paragraphs: [
+          "Group project in the course *GeoHumanitarian Action* (Copernicus Master in Digital Earth, University of Salzburg), with 15 students in four teams. I worked in the Optical EO team; the Al-Fawwar analysis on this page is my individual contribution. Full team credits are in the StoryMap.",
+        ],
+        link: { href: "https://tommihab.github.io/Hebron-StoryMap/", label: "View the group StoryMap" },
+      },
+    ],
   },
   {
     slug: "seismic-test-site",
@@ -168,5 +318,6 @@ export const SKILLS: SkillGroup[] = [
   { title: "WebGIS & Mapping", icon: "globe", items: ["OpenLayers", "GeoServer", "Baidu Maps API", "ArcGIS"] },
   { title: "Frontend", icon: "layout", items: ["JavaScript", "Vue.js", "React", "HTML / CSS", "Element UI", "Tailwind CSS"] },
   { title: "Backend & Data", icon: "server", items: ["Java", "Spring Boot", "Python", "pandas / NumPy", "SQL", "C / C++"] },
+  { title: "Earth Observation & Remote Sensing", icon: "map", items: ["Google Earth Engine", "QGIS", "ArcGIS Pro", "Python (Colab)", "Change detection", "Unsupervised classification (K-means)", "Accuracy assessment"] },
   { title: "Tools", icon: "terminal", items: ["Git", "VS Code", "IntelliJ IDEA"] },
 ];
