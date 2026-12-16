@@ -25,19 +25,36 @@ export default function Home() {
     PROFILE.languages && { icon: <Languages size={14} />, text: PROFILE.languages },
   ].filter(Boolean) as { icon: ReactNode; text: string }[];
 
+  // 查看项目 / 下载简历：宽屏放在照片下面，手机和平板放在文字下面
+  const heroButtons = (layout: string) => (
+    <div className={layout}>
+      <Link to={{ hash: '#projects' }} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-zinc-900 text-white text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-600 transition-colors">
+        {t.viewProjects} <ArrowDown size={16} />
+      </Link>
+      {PROFILE.cvUrl && (
+        <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-zinc-900 text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-zinc-900 hover:text-white transition-colors">
+          {t.downloadCv} <FileText size={16} />
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <>
       {/* ---------- Hero ---------- */}
       <section className="min-h-[max(560px,75vh)] flex flex-col justify-center px-6 md:px-24 pt-24 pb-8 max-w-[1920px] mx-auto relative overflow-hidden z-10">
         <div className="reveal">
           {/* 宽屏：左边大圆形头像，右边文字；手机和平板：头像在名字左边 */}
-          <div className={PROFILE.avatar ? 'lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12 xl:gap-16' : ''}>
+          <div className={PROFILE.avatar ? 'lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 xl:gap-20' : ''}>
             {PROFILE.avatar && (
-              <img
-                src={PROFILE.avatar}
-                alt={t.photoAlt}
-                className="hidden lg:block w-64 h-64 xl:w-80 xl:h-80 2xl:w-96 2xl:h-96 rounded-full object-cover ring-8 ring-white shadow-xl"
-              />
+              <div className="hidden lg:flex flex-col items-stretch gap-8 w-64 xl:w-80 2xl:w-96">
+                <img
+                  src={PROFILE.avatar}
+                  alt={t.photoAlt}
+                  className="w-full aspect-square rounded-full object-cover ring-8 ring-white shadow-xl"
+                />
+                {heroButtons('flex flex-col gap-3')}
+              </div>
             )}
             <div className="min-w-0">
               <div className="flex items-center gap-5 mb-8">
@@ -53,7 +70,7 @@ export default function Home() {
               <h1 className="text-[13vw] md:text-[8vw] font-bold leading-[0.9] tracking-tighter mb-10">
                 {HERO.headline[0]} <br /><span lang="en" className="text-zinc-400 font-light italic">{HERO.headline[1]}</span>
               </h1>
-              <div className={`flex flex-col justify-between gap-8 lg:gap-10 ${PROFILE.avatar ? '2xl:flex-row 2xl:items-end' : 'lg:flex-row lg:items-end lg:gap-12'}`}>
+              <div className={`flex flex-col justify-between gap-8 lg:gap-10 ${PROFILE.avatar ? '' : 'lg:flex-row lg:items-end lg:gap-12'}`}>
                 <div className="max-w-2xl">
                   <p className="text-2xl text-zinc-700 font-light leading-relaxed">{HERO.tagline}</p>
                   {HERO.sub && <p className="mt-4 text-base text-zinc-500 leading-relaxed">{HERO.sub}</p>}
@@ -63,16 +80,7 @@ export default function Home() {
                     </ul>
                   )}
                 </div>
-                <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-                  <Link to={{ hash: '#projects' }} className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-zinc-900 text-white text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-emerald-600 transition-colors">
-                    {t.viewProjects} <ArrowDown size={16} />
-                  </Link>
-                  {PROFILE.cvUrl && (
-                    <a href={PROFILE.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 px-8 py-4 border border-zinc-900 text-xs font-bold tracking-widest uppercase rounded-sm hover:bg-zinc-900 hover:text-white transition-colors">
-                      {t.downloadCv} <FileText size={16} />
-                    </a>
-                  )}
-                </div>
+                <div className={PROFILE.avatar ? 'lg:hidden' : ''}>{heroButtons('flex flex-col sm:flex-row gap-4 shrink-0')}</div>
               </div>
             </div>
           </div>
