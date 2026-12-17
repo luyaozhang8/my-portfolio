@@ -47,6 +47,7 @@ const en = {
     openFull: 'Live · open full screen',
   },
   affiliationsLink: 'programme website (opens in a new tab)',
+  logoLink: 'official website (opens in a new tab)',
   contact: {
     getInTouch: 'Get in touch',
     slogan: ['UNVEILING COMPLEXITY.', 'EMPOWERING RESCUE.'] as [string, string],
@@ -112,6 +113,7 @@ const zh: UI = {
     openFull: '在线 · 全屏打开',
   },
   affiliationsLink: '项目官网（在新标签页打开）',
+  logoLink: '官方网站（在新标签页打开）',
   contact: {
     getInTouch: '联系我',
     slogan: ['揭示复杂，', '赋能救援。'],
@@ -175,6 +177,7 @@ const pl: UI = {
     openFull: 'Na żywo · pełny ekran',
   },
   affiliationsLink: 'strona programu (otwiera się w nowej karcie)',
+  logoLink: 'oficjalna strona (otwiera się w nowej karcie)',
   contact: {
     getInTouch: 'Kontakt',
     slogan: ['ODSŁANIAĆ ZŁOŻONOŚĆ.', 'WSPIERAĆ RATOWNICTWO.'],
@@ -238,6 +241,7 @@ const de: UI = {
     openFull: 'Live · im Vollbild öffnen',
   },
   affiliationsLink: 'Website des Studiengangs (öffnet in neuem Tab)',
+  logoLink: 'offizielle Website (öffnet in neuem Tab)',
   contact: {
     getInTouch: 'Kontakt',
     slogan: ['KOMPLEXITÄT SICHTBAR MACHEN.', 'RETTUNG STÄRKEN.'],

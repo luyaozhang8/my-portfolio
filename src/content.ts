@@ -375,13 +375,15 @@ export const PROJECTS: Project[] = [
 ];
 
 // --- University / funder logos: hero of the home page + footer of every page ---
-export const AFFILIATIONS: { label: string; href?: string; logos: { src: string; alt: string; large?: boolean }[] } = {
+export const AFFILIATIONS: { label: string; href?: string; logos: { src: string; alt: string; href?: string; large?: boolean }[] } = {
   label: "Copernicus Master in Digital Earth · Erasmus Mundus",
-  href: "https://www.master-cde.eu/",   // clicking the label or the logos opens the programme website
+  href: "https://www.master-cde.eu/",   // 点击文字标签打开项目官网
+  // 每个 logo 各自链接到对应机构的官方网站
   logos: [
-    { src: "/logos/uni-salzburg.webp", alt: "Universität Salzburg" },
-    { src: "/logos/palacky-olomouc.webp", alt: "Palacký University Olomouc", large: true },
-    { src: "/logos/eu-cofunded.webp", alt: "Co-funded by the European Union" },
+    { src: "/logos/copernicus-master.webp", alt: "Copernicus Master in Digital Earth", href: "https://www.master-cde.eu/" },
+    { src: "/logos/uni-salzburg.webp", alt: "Universität Salzburg", href: "https://www.plus.ac.at/" },
+    { src: "/logos/palacky-olomouc.webp", alt: "Palacký University Olomouc", href: "https://www.upol.cz/en/", large: true },
+    { src: "/logos/eu-cofunded.webp", alt: "Co-funded by the European Union", href: "https://erasmus-plus.ec.europa.eu/" },
   ],
 };
 
